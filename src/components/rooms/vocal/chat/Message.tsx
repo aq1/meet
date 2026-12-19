@@ -5,7 +5,10 @@ import type { ChatMessageT } from "@/apps/rooms/shared/types";
 import { AudioMessage } from "./AudioMessage";
 import { TextMessage } from "./TextMessage";
 
-type MessageT = { message: ChatMessageT; previousMessage?: ChatMessageT | null };
+type MessageT = {
+  message: ChatMessageT;
+  previousMessage?: ChatMessageT | null;
+};
 
 export const Message = memo(({ message, previousMessage }: MessageT) => {
   const participant = useParticipants()
@@ -24,7 +27,13 @@ export const Message = memo(({ message, previousMessage }: MessageT) => {
     >
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         {fromSameParticipant ? null : (
-          <span className={participant?.isLocal ? "text-green-500" : "text-blue-500"}>{participant?.name}</span>
+          <span
+            className={
+              participant?.isLocal ? "text-green-500" : "text-blue-500"
+            }
+          >
+            {participant?.name}
+          </span>
         )}
         <div className="w-full">
           {message.kind === "audio" ? (

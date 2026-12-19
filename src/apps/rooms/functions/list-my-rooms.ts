@@ -16,5 +16,8 @@ export const listMyRoomsServerFn = createServerFn({ method: "GET" })
         },
       },
     });
-    return rows.map(({ roomUsers, ...rest }) => ({ ...rest, users: roomUsers.map((ru) => ru.user) }));
+    return rows.map(({ roomUsers, ...rest }) => ({
+      ...rest,
+      users: roomUsers.map((ru) => ru.user),
+    }));
   });

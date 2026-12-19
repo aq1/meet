@@ -9,7 +9,15 @@ export const roomFinishedEventHandler = async (event: WebhookEvent) => {
     return;
   }
 
-  await db.update(room).set({ finishedAt: new Date() }).where(eq(room.publicId, event.room.name));
-  const active = await egressClient.listEgress({ roomName: event.room.name, active: true });
-  return await Promise.all(active.map((info) => egressClient.stopEgress(info.egressId)));
+  await db
+    .update(room)
+    .set({ finishedAt: new Date() })
+    .where(eq(room.publicId, event.room.name));
+  const active = await egressClient.listEgress({
+    roomName: event.room.name,
+    active: true,
+  });
+  return await Promise.all(
+    active.map((info) => egressClient.stopEgress(info.egressId)),
+  );
 };

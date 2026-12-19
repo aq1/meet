@@ -13,6 +13,10 @@ export const userColors = {
 
 export type UserColor = keyof typeof userColors;
 
-export const userColorNames = Object.keys(userColors) as [UserColor, ...UserColor[]];
+export const userColorNames = Object.keys(userColors) as [
+  UserColor,
+  ...UserColor[],
+];
 
-export const randomUserColor = (): UserColor => userColorNames[Math.floor(Math.random() * userColorNames.length)];
+export const randomUserColor = (): UserColor =>
+  userColorNames[Math.floor(Math.random() * userColorNames.length)];

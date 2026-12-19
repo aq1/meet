@@ -1,5 +1,10 @@
 import { eq } from "drizzle-orm";
-import { EncodedFileOutput, EncodedFileType, S3Upload, type WebhookEvent } from "livekit-server-sdk";
+import {
+  EncodedFileOutput,
+  EncodedFileType,
+  S3Upload,
+  type WebhookEvent,
+} from "livekit-server-sdk";
 import { room } from "@/apps/rooms/models";
 import { egressClient } from "@/apps/rooms/services/livekit/egress-client";
 import { env } from "@/env";

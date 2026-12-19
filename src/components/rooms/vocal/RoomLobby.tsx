@@ -1,13 +1,25 @@
 import { useMediaDevices, usePreviewTracks } from "@livekit/components-react";
 import { useRouteContext } from "@tanstack/react-router";
 import { LocalVideoTrack } from "livekit-client";
-import { MicIcon, MicOffIcon, VideoIcon, VideoOffIcon, VolumeIcon } from "lucide-react";
+import {
+  MicIcon,
+  MicOffIcon,
+  VideoIcon,
+  VideoOffIcon,
+  VolumeIcon,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { captureException } from "@/lib/sentry/capture-exception";
 import { m } from "@/paraglide/messages";
 import { useControls } from "./controls/controls-state";
@@ -32,7 +44,14 @@ type DeviceSelectorT = {
   emptyLabel: string;
 };
 
-const DeviceSelector = ({ kind, value, onChange, icon, label, emptyLabel }: DeviceSelectorT) => {
+const DeviceSelector = ({
+  kind,
+  value,
+  onChange,
+  icon,
+  label,
+  emptyLabel,
+}: DeviceSelectorT) => {
   const devices = useMediaDevices({ kind });
 
   const items = useMemo(() => {
@@ -128,7 +147,9 @@ export function RoomLobby({ onJoin }: RoomLobbyT) {
     setState("idle");
   }, []);
 
-  const videoTrack = tracks?.find((t): t is LocalVideoTrack => t instanceof LocalVideoTrack);
+  const videoTrack = tracks?.find(
+    (t): t is LocalVideoTrack => t instanceof LocalVideoTrack,
+  );
 
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -158,7 +179,13 @@ export function RoomLobby({ onJoin }: RoomLobbyT) {
       <div className="flex flex-col items-center gap-4 w-full md:w-1/2">
         <div className="w-full relative aspect-video overflow-hidden rounded-xl border">
           {cameraEnabled && videoTrack ? (
-            <video ref={videoRef} autoPlay muted playsInline className="size-full -scale-x-100 object-cover" />
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              playsInline
+              className="size-full -scale-x-100 object-cover"
+            />
           ) : (
             <div className="flex size-full items-center justify-center">
               <VideoOffIcon className="size-8 text-muted-foreground" />
@@ -174,8 +201,16 @@ export function RoomLobby({ onJoin }: RoomLobbyT) {
                   setPermissionError(false);
                   setMicEnabled(!micEnabled);
                 }}
-                title={micEnabled ? m.lobby_turn_off_microphone() : m.lobby_turn_on_microphone()}
-                aria-label={micEnabled ? m.lobby_turn_off_microphone() : m.lobby_turn_on_microphone()}
+                title={
+                  micEnabled
+                    ? m.lobby_turn_off_microphone()
+                    : m.lobby_turn_on_microphone()
+                }
+                aria-label={
+                  micEnabled
+                    ? m.lobby_turn_off_microphone()
+                    : m.lobby_turn_on_microphone()
+                }
               >
                 {micEnabled ? <MicIcon /> : <MicOffIcon />}
               </Button>
@@ -186,8 +221,16 @@ export function RoomLobby({ onJoin }: RoomLobbyT) {
                   setPermissionError(false);
                   setCameraEnabled(!cameraEnabled);
                 }}
-                title={cameraEnabled ? m.controls_turn_off_camera() : m.controls_turn_on_camera()}
-                aria-label={cameraEnabled ? m.controls_turn_off_camera() : m.controls_turn_on_camera()}
+                title={
+                  cameraEnabled
+                    ? m.controls_turn_off_camera()
+                    : m.controls_turn_on_camera()
+                }
+                aria-label={
+                  cameraEnabled
+                    ? m.controls_turn_off_camera()
+                    : m.controls_turn_on_camera()
+                }
               >
                 {cameraEnabled ? <VideoIcon /> : <VideoOffIcon />}
               </Button>
@@ -223,7 +266,9 @@ export function RoomLobby({ onJoin }: RoomLobbyT) {
         </div>
         {permissionError ? (
           <div className="w-full">
-            <p className="text-destructive text-sm">{m.lobby_permission_error()}</p>
+            <p className="text-destructive text-sm">
+              {m.lobby_permission_error()}
+            </p>
           </div>
         ) : null}
         {joinError ? (
@@ -245,7 +290,12 @@ export function RoomLobby({ onJoin }: RoomLobbyT) {
                 type="text"
               />
             </Field>
-            <Button type="submit" className="px-10" loading={state === "joining"} disabled={state !== "idle"}>
+            <Button
+              type="submit"
+              className="px-10"
+              loading={state === "joining"}
+              disabled={state !== "idle"}
+            >
               {m.lobby_join()}
             </Button>
           </Form>

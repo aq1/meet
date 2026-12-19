@@ -12,10 +12,16 @@ export const participantJoinedEventHandler = async (event: WebhookEvent) => {
     return;
   }
 
-  const joinedRoom = await db.query.room.findFirst({ columns: { id: true }, where: { publicId: event.room.name } });
+  const joinedRoom = await db.query.room.findFirst({
+    columns: { id: true },
+    where: { publicId: event.room.name },
+  });
   if (!joinedRoom) {
     return;
   }
 
-  await db.insert(roomUser).values({ roomId: joinedRoom.id, userId }).onConflictDoNothing();
+  await db
+    .insert(roomUser)
+    .values({ roomId: joinedRoom.id, userId })
+    .onConflictDoNothing();
 };

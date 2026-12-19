@@ -7,7 +7,11 @@ export const listFilesFn = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     const files = await db.query.file.findMany({
-      where: { userId: context.userId, kind: "teacher-audio", status: "uploaded" },
+      where: {
+        userId: context.userId,
+        kind: "teacher-audio",
+        status: "uploaded",
+      },
       orderBy: { id: "desc" },
     });
     return files.map((file) => ({ ...file, url: getPublicDownloadUrl(file) }));

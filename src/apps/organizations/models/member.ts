@@ -15,5 +15,8 @@ export const member = snakeCase.table(
       .references(() => user.id, { onDelete: "restrict" }),
     role: text().notNull().default("member"),
   },
-  (table) => [index("member_organizationId_idx").on(table.organizationId), index("member_userId_idx").on(table.userId)],
+  (table) => [
+    index("member_organizationId_idx").on(table.organizationId),
+    index("member_userId_idx").on(table.userId),
+  ],
 );

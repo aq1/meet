@@ -1,6 +1,12 @@
 import { useMediaDeviceSelect } from "@livekit/components-react";
 import type * as React from "react";
-import { MenuGroup, MenuGroupLabel, MenuItem, MenuRadioGroup, MenuRadioItem } from "@/components/ui/menu";
+import {
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+} from "@/components/ui/menu";
 import { m } from "@/paraglide/messages";
 
 export const MediaDeviceSelect = ({
@@ -14,7 +20,8 @@ export const MediaDeviceSelect = ({
   emptyLabel: string;
   icon: React.ReactNode;
 }) => {
-  const { devices, activeDeviceId, setActiveMediaDevice } = useMediaDeviceSelect({ kind, requestPermissions: true });
+  const { devices, activeDeviceId, setActiveMediaDevice } =
+    useMediaDeviceSelect({ kind, requestPermissions: true });
 
   const items = devices
     .filter((d) => d.deviceId && d.deviceId !== "communications")

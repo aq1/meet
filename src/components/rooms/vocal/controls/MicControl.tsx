@@ -1,13 +1,28 @@
 import { useTrackToggle } from "@livekit/components-react";
 import { Track } from "livekit-client";
-import { ChevronDownIcon, ChevronUpIcon, MicIcon, MicOffIcon, VolumeIcon } from "lucide-react";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  MicIcon,
+  MicOffIcon,
+  VolumeIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Group, GroupSeparator } from "@/components/ui/group";
-import { Menu, MenuPopup, MenuSeparator, MenuTrigger } from "@/components/ui/menu";
+import {
+  Menu,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "@/components/ui/menu";
 import { m } from "@/paraglide/messages";
 import { MediaDeviceSelect } from "./MediaDeviceSelect";
 
-const MicMenu = ({ variant }: { variant: "outline" | "destructive-outline" }) => {
+const MicMenu = ({
+  variant,
+}: {
+  variant: "outline" | "destructive-outline";
+}) => {
   return (
     <Menu>
       <MenuTrigger
@@ -56,7 +71,11 @@ export const MicControl = () => {
         onClick={() => toggle()}
         variant={variant}
         size="icon-xl"
-        title={enabled ? m.controls_mute_microphone() : m.controls_unmute_microphone()}
+        title={
+          enabled
+            ? m.controls_mute_microphone()
+            : m.controls_unmute_microphone()
+        }
       >
         {enabled ? <MicIcon /> : <MicOffIcon />}
       </Button>

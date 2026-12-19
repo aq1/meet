@@ -1,0 +1,1 @@
+ALTER TABLE "auth_user" ADD COLUMN "personal_link" varchar(255) DEFAULT '' NOT NULL;

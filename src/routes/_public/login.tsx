@@ -2,7 +2,14 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardFooter, CardHeader, CardPanel, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardPanel,
+  CardTitle,
+} from "@/components/ui/card";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -106,12 +113,21 @@ function LoginPage() {
           <Form className="contents" onSubmit={verifyCode}>
             <CardHeader>
               <CardTitle>{m.login_check_email_title()}</CardTitle>
-              <CardDescription>{m.login_check_email_description({ length: OTP_LENGTH, email })}</CardDescription>
+              <CardDescription>
+                {m.login_check_email_description({ length: OTP_LENGTH, email })}
+              </CardDescription>
             </CardHeader>
             <CardPanel>
               <Field>
                 <FieldLabel>{m.login_code_label()}</FieldLabel>
-                <OTPField autoFocus length={OTP_LENGTH} size="lg" value={otp} onValueChange={setOtp} autoSubmit>
+                <OTPField
+                  autoFocus
+                  length={OTP_LENGTH}
+                  size="lg"
+                  value={otp}
+                  onValueChange={setOtp}
+                  autoSubmit
+                >
                   {OTP_SLOTS.map((slot) => (
                     <OTPFieldInput key={slot} />
                   ))}
@@ -120,7 +136,11 @@ function LoginPage() {
               </Field>
             </CardPanel>
             <CardFooter className="grid gap-2">
-              <Button type="submit" className="w-full" disabled={pending || otp.length !== OTP_LENGTH}>
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={pending || otp.length !== OTP_LENGTH}
+              >
                 {m.login_submit()}
               </Button>
               <Button

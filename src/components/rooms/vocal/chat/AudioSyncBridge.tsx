@@ -18,7 +18,8 @@ export const AudioSyncBridge = () => {
 
   useEffect(() => {
     useAudioSync.setState({
-      send: (msg) => send(encoder.encode(JSON.stringify(msg)), { reliable: true }),
+      send: (msg) =>
+        send(encoder.encode(JSON.stringify(msg)), { reliable: true }),
     });
     return () => useAudioSync.setState({ send: null });
   }, [send]);

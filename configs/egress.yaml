@@ -3,15 +3,15 @@ template_port: 7980
 health_port: 8080
 
 redis:
-    address: 127.0.0.1:6379
-    db: 5
-    use_tls: false
-    sentinel_master_name: ""
-    sentinel_username: ""
-    sentinel_password: ""
-    sentinel_addresses: []
-    cluster_addresses: []
-    max_redirects: null
+  address: 127.0.0.1:6379
+  db: 5
+  use_tls: false
+  sentinel_master_name: ""
+  sentinel_username: ""
+  sentinel_password: ""
+  sentinel_addresses: []
+  cluster_addresses: []
+  max_redirects: null
 
 storage:
   s3:

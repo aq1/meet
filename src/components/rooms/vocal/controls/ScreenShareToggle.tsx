@@ -15,7 +15,9 @@ export const ScreenShareToggle = () => {
       onClick={() => toggle()}
       variant={enabled ? "default" : "outline"}
       size="icon-xl"
-      title={enabled ? m.controls_stop_sharing_screen() : m.controls_share_screen()}
+      title={
+        enabled ? m.controls_stop_sharing_screen() : m.controls_share_screen()
+      }
       className="hidden lg:flex"
     >
       {enabled ? <ScreenShareOffIcon /> : <ScreenShareIcon />}

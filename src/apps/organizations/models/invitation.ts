@@ -1,10 +1,20 @@
-import { index, integer, pgEnum, snakeCase, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  index,
+  integer,
+  pgEnum,
+  snakeCase,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { user } from "@/apps/auth/models/user";
 import { baseColumns } from "@/lib/db/columns";
 import { INVITATION_STATUS_VALUES } from "../shared/enums";
 import { organization } from "./organization";
 
-export const invitationStatusEnum = pgEnum("invitation_status", INVITATION_STATUS_VALUES);
+export const invitationStatusEnum = pgEnum(
+  "invitation_status",
+  INVITATION_STATUS_VALUES,
+);
 
 export const invitation = snakeCase.table(
   "organizations_invitation",

@@ -46,7 +46,9 @@ export const useUploadFile = ({ kind, onSuccess, onError }: UseUploadFileT) => {
       if (!(await putWithProgress(result.url, file))) {
         throw new Error();
       }
-      const record = await completeUpload({ data: { fileId: result.record.id } });
+      const record = await completeUpload({
+        data: { fileId: result.record.id },
+      });
       await onSuccess?.({ ...result, record });
     } catch {
       await onError?.();

@@ -15,12 +15,20 @@ const ChatMessageSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("audio"), fileId: z.number().min(1) }),
 ]);
 
-const validateFileAttachment = async (data: z.output<typeof ChatMessageSchema>, userId: number) => {
+const validateFileAttachment = async (
+  data: z.output<typeof ChatMessageSchema>,
+  userId: number,
+) => {
   if (data.kind !== "audio") {
     return null;
   }
   const found = await db.query.file.findFirst({
-    where: { id: data.fileId, userId: userId, status: "uploaded", kind: "teacher-audio" },
+    where: {
+      id: data.fileId,
+      userId: userId,
+      status: "uploaded",
+      kind: "teacher-audio",
+    },
     columns: { id: true },
   });
   if (!found) {
@@ -45,7 +53,10 @@ export const postChatMessageFn = createServerFn({ method: "POST" })
       })
       .returning({ id: chatMessage.id });
 
-    const message = await db.query.chatMessage.findFirst({ where: { id: inserted.id }, with: { file: true } });
+    const message = await db.query.chatMessage.findFirst({
+      where: { id: inserted.id },
+      with: { file: true },
+    });
     if (!message) {
       throw new Error("Unexpected error");
     }

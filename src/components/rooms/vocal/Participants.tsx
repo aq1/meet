@@ -1,17 +1,52 @@
-import { RoomAudioRenderer, TrackRefContext, useTracks } from "@livekit/components-react";
+import {
+  RoomAudioRenderer,
+  TrackRefContext,
+  useTracks,
+} from "@livekit/components-react";
 import { ParticipantKind, Track } from "livekit-client";
-import { Bird, Cat, Dog, Fish, Origami, Panda, Rabbit, Rat, Snail, Squirrel, Turtle } from "lucide-react";
+import {
+  Bird,
+  Cat,
+  Dog,
+  Fish,
+  Origami,
+  Panda,
+  Rabbit,
+  Rat,
+  Snail,
+  Squirrel,
+  Turtle,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages";
 import { useControls } from "./controls/controls-state";
 import { LocalParticipantTile } from "./LocalParticipantTile";
 import { ParticipantTile } from "./ParticipantTile";
 
-const icons = [Bird, Cat, Dog, Fish, Origami, Panda, Rabbit, Rat, Rat, Snail, Squirrel, Turtle];
+const icons = [
+  Bird,
+  Cat,
+  Dog,
+  Fish,
+  Origami,
+  Panda,
+  Rabbit,
+  Rat,
+  Rat,
+  Snail,
+  Squirrel,
+  Turtle,
+];
 
 const EmptyRoom = () => {
   const chooseIcon = () => icons[Math.floor(Math.random() * icons.length)];
@@ -74,7 +109,12 @@ const ParticipantsGrid = () => {
           exit={{ opacity: 0 }}
           className="relative size-full flex justify-center items-center"
         >
-          <div className={cn("size-full grid gap-2 place-items-center", gridProps(tracks.length))}>
+          <div
+            className={cn(
+              "size-full grid gap-2 place-items-center",
+              gridProps(tracks.length),
+            )}
+          >
             <AnimatePresence mode="popLayout" initial={false}>
               {tracks.map((t) => (
                 <motion.div

@@ -9,9 +9,15 @@ type DurationT = {
 };
 
 function formatDuration(from: DateInput, to: DateInput) {
-  const minutes = Math.max(1, Math.round((new Date(to).getTime() - new Date(from).getTime()) / 60000));
+  const minutes = Math.max(
+    1,
+    Math.round((new Date(to).getTime() - new Date(from).getTime()) / 60000),
+  );
   if (minutes < 60) return m.dashboard_duration_minutes({ minutes });
-  return m.dashboard_duration_hours({ hours: Math.floor(minutes / 60), minutes: minutes % 60 });
+  return m.dashboard_duration_hours({
+    hours: Math.floor(minutes / 60),
+    minutes: minutes % 60,
+  });
 }
 
 export function Duration({ from, to }: DurationT) {

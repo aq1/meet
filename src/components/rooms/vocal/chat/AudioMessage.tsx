@@ -5,7 +5,9 @@ import { useAudioSync } from "./audio-sync-state";
 type AudioMessageT = { id: number; file: { url: string; filename: string } };
 
 export const AudioMessage = ({ id, file }: AudioMessageT) => {
-  const sync = useAudioSync((state) => (state.sync?.id === id ? state.sync : null));
+  const sync = useAudioSync((state) =>
+    state.sync?.id === id ? state.sync : null,
+  );
   const fileVolume = useControls((state) => state.fileVolume);
 
   return (

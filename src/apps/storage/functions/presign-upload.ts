@@ -23,9 +23,16 @@ const UploadSchema = z
     }),
   ])
   .transform((data, ctx) => {
-    const ext = contentTypesDb[data.type.split(";")[0].trim().toLowerCase()]?.extensions?.at(0);
+    const ext =
+      contentTypesDb[
+        data.type.split(";")[0].trim().toLowerCase()
+      ]?.extensions?.at(0);
     if (!ext) {
-      ctx.addIssue({ code: "custom", path: ["type"], message: "Unknown content type" });
+      ctx.addIssue({
+        code: "custom",
+        path: ["type"],
+        message: "Unknown content type",
+      });
       return z.NEVER;
     }
     return { ...data, ext };

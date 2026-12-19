@@ -4,7 +4,9 @@ import { RoomInputSchema } from "@/apps/rooms/shared/schemas";
 import { db } from "@/lib/db/client";
 import { verifyLivekitRoomToken } from "../services/livekit/verify-livekit-room-token";
 
-export const activeRoomParticipantMiddleware = createMiddleware({ type: "function" })
+export const activeRoomParticipantMiddleware = createMiddleware({
+  type: "function",
+})
   .middleware([sessionMiddleware])
   .validator(RoomInputSchema)
   .server(async ({ next, data, context }) => {
@@ -13,7 +15,9 @@ export const activeRoomParticipantMiddleware = createMiddleware({ type: "functio
       if (!claim) {
         throw new Response("Not allowed", { status: 401 });
       }
-      const room = await db.query.room.findFirst({ where: { publicId: data.roomId } });
+      const room = await db.query.room.findFirst({
+        where: { publicId: data.roomId },
+      });
       if (!room) {
         throw new Response("Room not found", { status: 404 });
       }

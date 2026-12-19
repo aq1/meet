@@ -1,4 +1,10 @@
-import { index, integer, snakeCase, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  index,
+  integer,
+  snakeCase,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { baseColumns } from "@/lib/db/columns";
 import { user } from "./user";
 

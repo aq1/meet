@@ -22,7 +22,12 @@ import {
   type ComposerValue,
   getComposerText,
 } from "@/components/ui/composer";
-import { Dialog, DialogHeader, DialogPopup, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { toastManager } from "@/components/ui/toast";
 import { useIsTablet } from "@/hooks/use-media-query";
@@ -38,16 +43,26 @@ type AttachFileDialogT = {
   onSelect: (fileId: number) => unknown;
 };
 
-const AttachFileDialog = ({ open, onOpenChange, onSelect }: AttachFileDialogT) => {
+const AttachFileDialog = ({
+  open,
+  onOpenChange,
+  onSelect,
+}: AttachFileDialogT) => {
   const listFiles = useServerFn(listFilesFn);
-  const [files, setFiles] = useState<Awaited<ReturnType<typeof listFilesFn>>>([]);
+  const [files, setFiles] = useState<Awaited<ReturnType<typeof listFilesFn>>>(
+    [],
+  );
 
   const refresh = useCallback(
     () =>
       listFiles()
         .then(setFiles)
         .catch(() => {
-          toastManager.add({ type: "error", id: "files-load-error", title: m.files_load_error() });
+          toastManager.add({
+            type: "error",
+            id: "files-load-error",
+            title: m.files_load_error(),
+          });
         }),
     [listFiles],
   );
@@ -65,7 +80,11 @@ const AttachFileDialog = ({ open, onOpenChange, onSelect }: AttachFileDialogT) =
           <DialogTitle>{m.chat_attach_file()}</DialogTitle>
         </DialogHeader>
         <div className="flex min-h-0 flex-1 flex-col p-6 pt-1">
-          <FilesPanel files={files} onFilesChange={refresh} onSelect={onSelect} />
+          <FilesPanel
+            files={files}
+            onFilesChange={refresh}
+            onSelect={onSelect}
+          />
         </div>
       </DialogPopup>
     </Dialog>
@@ -84,7 +103,11 @@ const ChatInput = () => {
       await send({ data: { roomId: room.name, kind: "audio", fileId } });
       setAttachOpen(false);
     } catch {
-      toastManager.add({ type: "error", id: "chat-attach-file-error", title: m.chat_attach_file_error() });
+      toastManager.add({
+        type: "error",
+        id: "chat-attach-file-error",
+        title: m.chat_attach_file_error(),
+      });
     }
   };
 
@@ -101,13 +124,23 @@ const ChatInput = () => {
       await send({ data: { roomId: room.name, kind: "text", text } });
       setValue([]);
     } catch {
-      toastManager.add({ type: "error", id: "chat-send-message-error", title: m.chat_send_message_error() });
+      toastManager.add({
+        type: "error",
+        id: "chat-send-message-error",
+        title: m.chat_send_message_error(),
+      });
     }
   };
 
   return (
     <div className="flex items-center gap-2">
-      {canAttach ? <AttachFileDialog open={attachOpen} onOpenChange={setAttachOpen} onSelect={sendFile} /> : null}
+      {canAttach ? (
+        <AttachFileDialog
+          open={attachOpen}
+          onOpenChange={setAttachOpen}
+          onSelect={sendFile}
+        />
+      ) : null}
       <Composer
         className="w-full min-w-80"
         layout="adaptive"
@@ -115,11 +148,18 @@ const ChatInput = () => {
         onValueChange={setValue}
         onSubmit={sendDraft}
       >
-        <ComposerInput aria-label={m.chat_label()} placeholder={m.chat_placeholder()} />
+        <ComposerInput
+          aria-label={m.chat_label()}
+          placeholder={m.chat_placeholder()}
+        />
         <ComposerActions>
           {canAttach ? (
             <ComposerActionGroup>
-              <Button variant="outline" onClick={() => setAttachOpen(true)} title={m.chat_attach_file()}>
+              <Button
+                variant="outline"
+                onClick={() => setAttachOpen(true)}
+                title={m.chat_attach_file()}
+              >
                 <Paperclip />
               </Button>
             </ComposerActionGroup>
@@ -154,7 +194,11 @@ const ChatMessages = () => {
       <div className="flex flex-col gap-1">
         <AnimatePresence initial={false}>
           {messages.map((m, index) => (
-            <Message key={m.id} message={m} previousMessage={index ? messages.at(index - 1) : null} />
+            <Message
+              key={m.id}
+              message={m}
+              previousMessage={index ? messages.at(index - 1) : null}
+            />
           ))}
         </AnimatePresence>
         <div ref={bottomRef} />
@@ -205,7 +249,11 @@ export const Chat = ({ readonly = false, token }: ChatT) => {
     getChatMessages({ data: { roomId: room.name, token } })
       .then((messages) => setMessages(messages))
       .catch(() => {
-        toastManager.add({ type: "error", id: "chat-load-error", title: m.chat_load_error() });
+        toastManager.add({
+          type: "error",
+          id: "chat-load-error",
+          title: m.chat_load_error(),
+        });
       });
     return clear;
   }, [clear, getChatMessages, room.name, setMessages, token]);
@@ -213,7 +261,11 @@ export const Chat = ({ readonly = false, token }: ChatT) => {
   return (
     <>
       <Dialog open={isTablet && showChat} onOpenChange={closePanel}>
-        <DialogPopup portalProps={{ keepMounted: true }} className="h-full min-h-48" showCloseButton={true}>
+        <DialogPopup
+          portalProps={{ keepMounted: true }}
+          className="h-full min-h-48"
+          showCloseButton={true}
+        >
           <DialogHeader>
             <DialogTitle>{m.chat_label()}</DialogTitle>
           </DialogHeader>

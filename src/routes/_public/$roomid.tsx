@@ -10,7 +10,7 @@ import { RoomLobby } from "@/components/rooms/vocal/RoomLobby";
 import { useRoomStore } from "@/components/rooms/vocal/room-state";
 import { authClient } from "@/lib/auth/client";
 
-export const Route = createFileRoute("/_public/room/$roomId")({
+export const Route = createFileRoute("/_public/$roomid")({
   component: RouteComponent,
 });
 
@@ -66,7 +66,9 @@ function RouteComponent() {
     if (!user) {
       const { error } = await authClient.signIn.anonymous();
       if (error) {
-        throw new Error(error.message || error.statusText || `HTTP ${error.status}`);
+        throw new Error(
+          error.message || error.statusText || `HTTP ${error.status}`,
+        );
       }
       await router.invalidate();
     }
@@ -94,6 +96,8 @@ function RouteComponent() {
   };
 
   return (
-    <RoomContext.Provider value={room}>{joined ? <VocalRoom /> : <RoomLobby onJoin={join} />}</RoomContext.Provider>
+    <RoomContext.Provider value={room}>
+      {joined ? <VocalRoom /> : <RoomLobby onJoin={join} />}
+    </RoomContext.Provider>
   );
 }

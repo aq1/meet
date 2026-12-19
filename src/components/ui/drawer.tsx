@@ -15,18 +15,23 @@ import { cn } from "@/lib/utils";
 
 type DrawerPosition = "right" | "left" | "top" | "bottom";
 
-const DrawerContext: React.Context<{ position: DrawerPosition }> = createContext<{ position: DrawerPosition }>({
-  position: "bottom",
-});
+const DrawerContext: React.Context<{ position: DrawerPosition }> =
+  createContext<{ position: DrawerPosition }>({
+    position: "bottom",
+  });
 
-const directionMap: Record<DrawerPosition, DrawerPrimitive.Root.Props["swipeDirection"]> = {
+const directionMap: Record<
+  DrawerPosition,
+  DrawerPrimitive.Root.Props["swipeDirection"]
+> = {
   bottom: "down",
   left: "left",
   right: "right",
   top: "up",
 };
 
-export const DrawerCreateHandle: typeof DrawerPrimitive.createHandle = DrawerPrimitive.createHandle;
+export const DrawerCreateHandle: typeof DrawerPrimitive.createHandle =
+  DrawerPrimitive.createHandle;
 
 export function Drawer({
   swipeDirection,
@@ -37,18 +42,26 @@ export function Drawer({
 }): React.ReactElement {
   return (
     <DrawerContext.Provider value={{ position }}>
-      <DrawerPrimitive.Root swipeDirection={swipeDirection ?? directionMap[position]} {...props} />
+      <DrawerPrimitive.Root
+        swipeDirection={swipeDirection ?? directionMap[position]}
+        {...props}
+      />
     </DrawerContext.Provider>
   );
 }
 
-export const DrawerPortal: typeof DrawerPrimitive.Portal = DrawerPrimitive.Portal;
+export const DrawerPortal: typeof DrawerPrimitive.Portal =
+  DrawerPrimitive.Portal;
 
-export function DrawerTrigger(props: DrawerPrimitive.Trigger.Props): React.ReactElement {
+export function DrawerTrigger(
+  props: DrawerPrimitive.Trigger.Props,
+): React.ReactElement {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
-export function DrawerClose(props: DrawerPrimitive.Close.Props): React.ReactElement {
+export function DrawerClose(
+  props: DrawerPrimitive.Close.Props,
+): React.ReactElement {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
 
@@ -78,7 +91,10 @@ export function DrawerSwipeArea({
   );
 }
 
-export function DrawerBackdrop({ className, ...props }: DrawerPrimitive.Backdrop.Props): React.ReactElement {
+export function DrawerBackdrop({
+  className,
+  ...props
+}: DrawerPrimitive.Backdrop.Props): React.ReactElement {
   return (
     <DrawerPrimitive.Backdrop
       className={cn(
@@ -167,10 +183,14 @@ export function DrawerPopup({
               ),
             variant === "default" &&
               cn(
-                position === "bottom" && "before:rounded-t-[calc(var(--radius-2xl)-1px)]",
-                position === "top" && "before:rounded-b-[calc(var(--radius-2xl)-1px)]",
-                position === "left" && "before:rounded-e-[calc(var(--radius-2xl)-1px)]",
-                position === "right" && "before:rounded-s-[calc(var(--radius-2xl)-1px)]",
+                position === "bottom" &&
+                  "before:rounded-t-[calc(var(--radius-2xl)-1px)]",
+                position === "top" &&
+                  "before:rounded-b-[calc(var(--radius-2xl)-1px)]",
+                position === "left" &&
+                  "before:rounded-e-[calc(var(--radius-2xl)-1px)]",
+                position === "right" &&
+                  "before:rounded-s-[calc(var(--radius-2xl)-1px)]",
               ),
             variant === "inset" &&
               "before:hidden sm:rounded-2xl sm:border sm:after:bg-transparent sm:before:rounded-[calc(var(--radius-2xl)-1px)] sm:**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]",
@@ -245,7 +265,8 @@ export function DrawerFooter({
     className: cn(
       "flex flex-col-reverse gap-2 px-6 pb-(--safe-area-inset-bottom,0px) sm:flex-row sm:justify-end",
       !allowSelection && "cursor-default",
-      variant === "default" && "border-t bg-muted/72 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+--spacing(4))]",
+      variant === "default" &&
+        "border-t bg-muted/72 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+--spacing(4))]",
       variant === "bare" &&
         "in-[[data-slot=drawer-popup]:has([data-slot=drawer-panel])]:pt-3 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+--spacing(6))]",
       className,
@@ -260,17 +281,26 @@ export function DrawerFooter({
   });
 }
 
-export function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props): React.ReactElement {
+export function DrawerTitle({
+  className,
+  ...props
+}: DrawerPrimitive.Title.Props): React.ReactElement {
   return (
     <DrawerPrimitive.Title
-      className={cn("font-heading font-semibold text-xl leading-none", className)}
+      className={cn(
+        "font-heading font-semibold text-xl leading-none",
+        className,
+      )}
       data-slot="drawer-title"
       {...props}
     />
   );
 }
 
-export function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.Props): React.ReactElement {
+export function DrawerDescription({
+  className,
+  ...props
+}: DrawerPrimitive.Description.Props): React.ReactElement {
   return (
     <DrawerPrimitive.Description
       className={cn("text-muted-foreground text-sm", className)}
@@ -333,7 +363,9 @@ export function DrawerBar({
     "aria-hidden": true as const,
     className: cn(
       "absolute flex touch-none items-center justify-center p-3 before:rounded-full before:bg-input",
-      horizontal ? "inset-y-0 before:h-12 before:w-1" : "inset-x-0 before:h-1 before:w-12",
+      horizontal
+        ? "inset-y-0 before:h-12 before:w-1"
+        : "inset-x-0 before:h-1 before:w-12",
       position === "top" && "bottom-0",
       position === "bottom" && "top-0",
       position === "left" && "right-0",
@@ -350,9 +382,14 @@ export function DrawerBar({
   });
 }
 
-export const DrawerContent: typeof DrawerPrimitive.Content = DrawerPrimitive.Content;
+export const DrawerContent: typeof DrawerPrimitive.Content =
+  DrawerPrimitive.Content;
 
-export function DrawerMenu({ className, render, ...props }: useRender.ComponentProps<"nav">): React.ReactElement {
+export function DrawerMenu({
+  className,
+  render,
+  ...props
+}: useRender.ComponentProps<"nav">): React.ReactElement {
   const defaultProps = {
     className: cn("-m-2 flex flex-col", className),
     "data-slot": "drawer-menu",
@@ -409,7 +446,11 @@ export function DrawerMenuSeparator({
   });
 }
 
-export function DrawerMenuGroup({ className, render, ...props }: useRender.ComponentProps<"div">): React.ReactElement {
+export function DrawerMenuGroup({
+  className,
+  render,
+  ...props
+}: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn("flex flex-col", className),
     "data-slot": "drawer-menu-group",
@@ -428,7 +469,10 @@ export function DrawerMenuGroupLabel({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("px-2 py-1.5 font-medium text-muted-foreground text-xs", className),
+    className: cn(
+      "px-2 py-1.5 font-medium text-muted-foreground text-xs",
+      className,
+    ),
     "data-slot": "drawer-menu-group-label",
   };
 
@@ -478,7 +522,9 @@ export function DrawerMenuCheckboxItem({
       checked={checked}
       className={cn(
         "grid min-h-9 w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none hover:bg-accent hover:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-8 sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
-        variant === "switch" ? "grid-cols-[1fr_auto] gap-4 pe-1.5" : "grid-cols-[1rem_1fr] pe-4",
+        variant === "switch"
+          ? "grid-cols-[1fr_auto] gap-4 pe-1.5"
+          : "grid-cols-[1rem_1fr] pe-4",
         className,
       )}
       data-slot="drawer-menu-checkbox-item"
@@ -522,9 +568,16 @@ export function DrawerMenuCheckboxItem({
   );
 }
 
-export function DrawerMenuRadioGroup({ className, ...props }: RadioGroupPrimitive.Props): React.ReactElement {
+export function DrawerMenuRadioGroup({
+  className,
+  ...props
+}: RadioGroupPrimitive.Props): React.ReactElement {
   return (
-    <RadioGroupPrimitive className={cn("flex flex-col", className)} data-slot="drawer-menu-radio-group" {...props} />
+    <RadioGroupPrimitive
+      className={cn("flex flex-col", className)}
+      data-slot="drawer-menu-radio-group"
+      {...props}
+    />
   );
 }
 

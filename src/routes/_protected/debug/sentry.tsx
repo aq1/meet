@@ -27,7 +27,9 @@ function SentryDebugPage() {
         <CardPanel>
           <div className="flex flex-col gap-2">
             <Button onClick={throwHandlerError}>Client handler error</Button>
-            <Button onClick={() => setRenderError(true)}>Client render error</Button>
+            <Button onClick={() => setRenderError(true)}>
+              Client render error
+            </Button>
             <Button onClick={() => throwServerErrorFn()}>Server error</Button>
           </div>
         </CardPanel>

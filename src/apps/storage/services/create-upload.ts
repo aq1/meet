@@ -4,7 +4,14 @@ import { db } from "@/lib/db/client";
 import { file } from "../models";
 import type { FileKindT } from "../shared/enums";
 
-type CreateUploadT = { kind: FileKindT; ext: string; userId: number; name: string; size: number; type: string };
+type CreateUploadT = {
+  kind: FileKindT;
+  ext: string;
+  userId: number;
+  name: string;
+  size: number;
+  type: string;
+};
 
 export const createUpload = async (data: CreateUploadT) => {
   const key = `${data.kind}/${crypto.randomUUID()}.${data.ext}`;
@@ -29,5 +36,9 @@ export const createUpload = async (data: CreateUploadT) => {
     expiresIn: 15 * 60,
   });
 
-  return { url, record, publicUrl: `${env.S3_ENDPOINT}/${record.bucket}/${record.key}` };
+  return {
+    url,
+    record,
+    publicUrl: `${env.S3_ENDPOINT}/${record.bucket}/${record.key}`,
+  };
 };

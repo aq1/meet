@@ -8,303 +8,323 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
-import { Route as HqRouteRouteImport } from './routes/hq/route'
-import { Route as ProtectedDashboardRouteRouteImport } from './routes/_protected/dashboard/route'
-import { Route as PublicIndexRouteImport } from './routes/_public/index'
-import { Route as PublicLoginRouteImport } from './routes/_public/login'
-import { Route as HqIndexRouteImport } from './routes/hq/index'
-import { Route as ProtectedDashboardIndexRouteImport } from './routes/_protected/dashboard/index'
-import { Route as ProtectedDashboardAccountRouteImport } from './routes/_protected/dashboard/account'
-import { Route as ProtectedDashboardFilesRouteImport } from './routes/_protected/dashboard/files'
-import { Route as ProtectedDebugSentryRouteImport } from './routes/_protected/debug/sentry'
-import { Route as PublicEgressIndexRouteImport } from './routes/_public/egress/index'
-import { Route as PublicRoomRoomIdRouteImport } from './routes/_public/room/$roomId'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ApiWebhooksLivekitRouteImport } from './routes/api/webhooks/livekit'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as ProtectedRouteRouteImport } from "./routes/_protected/route";
+import { Route as HqRouteRouteImport } from "./routes/hq/route";
+import { Route as ProtectedDashboardRouteRouteImport } from "./routes/_protected/dashboard/route";
+import { Route as PublicIndexRouteImport } from "./routes/_public/index";
+import { Route as PublicRoomidRouteImport } from "./routes/_public/$roomid";
+import { Route as PublicLoginRouteImport } from "./routes/_public/login";
+import { Route as HqIndexRouteImport } from "./routes/hq/index";
+import { Route as ProtectedDashboardIndexRouteImport } from "./routes/_protected/dashboard/index";
+import { Route as ProtectedDashboardAccountRouteImport } from "./routes/_protected/dashboard/account";
+import { Route as ProtectedDashboardFilesRouteImport } from "./routes/_protected/dashboard/files";
+import { Route as ProtectedDebugSentryRouteImport } from "./routes/_protected/debug/sentry";
+import { Route as PublicEgressIndexRouteImport } from "./routes/_public/egress/index";
+import { Route as PublicRoomIndexRouteImport } from "./routes/_public/room/index";
+import { Route as ApiAuthSplatRouteImport } from "./routes/api/auth/$";
+import { Route as ApiWebhooksLivekitRouteImport } from "./routes/api/webhooks/livekit";
 
 const ProtectedRouteRoute = ProtectedRouteRouteImport.update({
-  id: '/_protected',
+  id: "/_protected",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const HqRouteRoute = HqRouteRouteImport.update({
-  id: '/hq',
-  path: '/hq',
+  id: "/hq",
+  path: "/hq",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ProtectedDashboardRouteRoute = ProtectedDashboardRouteRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+  id: "/dashboard",
+  path: "/dashboard",
   getParentRoute: () => ProtectedRouteRoute,
-} as any)
+} as any);
 const PublicIndexRoute = PublicIndexRouteImport.update({
-  id: '/_public/',
-  path: '/',
+  id: "/_public/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
+const PublicRoomidRoute = PublicRoomidRouteImport.update({
+  id: "/_public/$roomid",
+  path: "/$roomid",
+  getParentRoute: () => rootRouteImport,
+} as any);
 const PublicLoginRoute = PublicLoginRouteImport.update({
-  id: '/_public/login',
-  path: '/login',
+  id: "/_public/login",
+  path: "/login",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const HqIndexRoute = HqIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => HqRouteRoute,
-} as any)
+} as any);
 const ProtectedDashboardIndexRoute = ProtectedDashboardIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => ProtectedDashboardRouteRoute,
-} as any)
+} as any);
 const ProtectedDashboardAccountRoute =
   ProtectedDashboardAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
+    id: "/account",
+    path: "/account",
     getParentRoute: () => ProtectedDashboardRouteRoute,
-  } as any)
+  } as any);
 const ProtectedDashboardFilesRoute = ProtectedDashboardFilesRouteImport.update({
-  id: '/files',
-  path: '/files',
+  id: "/files",
+  path: "/files",
   getParentRoute: () => ProtectedDashboardRouteRoute,
-} as any)
+} as any);
 const ProtectedDebugSentryRoute = ProtectedDebugSentryRouteImport.update({
-  id: '/debug/sentry',
-  path: '/debug/sentry',
+  id: "/debug/sentry",
+  path: "/debug/sentry",
   getParentRoute: () => ProtectedRouteRoute,
-} as any)
+} as any);
 const PublicEgressIndexRoute = PublicEgressIndexRouteImport.update({
-  id: '/_public/egress/',
-  path: '/egress/',
+  id: "/_public/egress/",
+  path: "/egress/",
   getParentRoute: () => rootRouteImport,
-} as any)
-const PublicRoomRoomIdRoute = PublicRoomRoomIdRouteImport.update({
-  id: '/_public/room/$roomId',
-  path: '/room/$roomId',
+} as any);
+const PublicRoomIndexRoute = PublicRoomIndexRouteImport.update({
+  id: "/_public/room/",
+  path: "/room/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+  id: "/api/auth/$",
+  path: "/api/auth/$",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiWebhooksLivekitRoute = ApiWebhooksLivekitRouteImport.update({
-  id: '/api/webhooks/livekit',
-  path: '/api/webhooks/livekit',
+  id: "/api/webhooks/livekit",
+  path: "/api/webhooks/livekit",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof PublicIndexRoute
-  '/hq': typeof HqRouteRouteWithChildren
-  '/dashboard': typeof ProtectedDashboardRouteRouteWithChildren
-  '/login': typeof PublicLoginRoute
-  '/hq/': typeof HqIndexRoute
-  '/dashboard/account': typeof ProtectedDashboardAccountRoute
-  '/dashboard/files': typeof ProtectedDashboardFilesRoute
-  '/debug/sentry': typeof ProtectedDebugSentryRoute
-  '/room/$roomId': typeof PublicRoomRoomIdRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/webhooks/livekit': typeof ApiWebhooksLivekitRoute
-  '/dashboard/': typeof ProtectedDashboardIndexRoute
-  '/egress/': typeof PublicEgressIndexRoute
+  "/": typeof PublicIndexRoute;
+  "/hq": typeof HqRouteRouteWithChildren;
+  "/dashboard": typeof ProtectedDashboardRouteRouteWithChildren;
+  "/$roomid": typeof PublicRoomidRoute;
+  "/login": typeof PublicLoginRoute;
+  "/hq/": typeof HqIndexRoute;
+  "/dashboard/account": typeof ProtectedDashboardAccountRoute;
+  "/dashboard/files": typeof ProtectedDashboardFilesRoute;
+  "/debug/sentry": typeof ProtectedDebugSentryRoute;
+  "/api/auth/$": typeof ApiAuthSplatRoute;
+  "/api/webhooks/livekit": typeof ApiWebhooksLivekitRoute;
+  "/dashboard/": typeof ProtectedDashboardIndexRoute;
+  "/egress/": typeof PublicEgressIndexRoute;
+  "/room/": typeof PublicRoomIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof PublicIndexRoute
-  '/login': typeof PublicLoginRoute
-  '/hq': typeof HqIndexRoute
-  '/dashboard/account': typeof ProtectedDashboardAccountRoute
-  '/dashboard/files': typeof ProtectedDashboardFilesRoute
-  '/debug/sentry': typeof ProtectedDebugSentryRoute
-  '/room/$roomId': typeof PublicRoomRoomIdRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/webhooks/livekit': typeof ApiWebhooksLivekitRoute
-  '/dashboard': typeof ProtectedDashboardIndexRoute
-  '/egress': typeof PublicEgressIndexRoute
+  "/": typeof PublicIndexRoute;
+  "/$roomid": typeof PublicRoomidRoute;
+  "/login": typeof PublicLoginRoute;
+  "/hq": typeof HqIndexRoute;
+  "/dashboard/account": typeof ProtectedDashboardAccountRoute;
+  "/dashboard/files": typeof ProtectedDashboardFilesRoute;
+  "/debug/sentry": typeof ProtectedDebugSentryRoute;
+  "/api/auth/$": typeof ApiAuthSplatRoute;
+  "/api/webhooks/livekit": typeof ApiWebhooksLivekitRoute;
+  "/dashboard": typeof ProtectedDashboardIndexRoute;
+  "/egress": typeof PublicEgressIndexRoute;
+  "/room": typeof PublicRoomIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/_protected': typeof ProtectedRouteRouteWithChildren
-  '/hq': typeof HqRouteRouteWithChildren
-  '/_protected/dashboard': typeof ProtectedDashboardRouteRouteWithChildren
-  '/_public/login': typeof PublicLoginRoute
-  '/_public/': typeof PublicIndexRoute
-  '/hq/': typeof HqIndexRoute
-  '/_protected/dashboard/account': typeof ProtectedDashboardAccountRoute
-  '/_protected/dashboard/files': typeof ProtectedDashboardFilesRoute
-  '/_protected/debug/sentry': typeof ProtectedDebugSentryRoute
-  '/_public/room/$roomId': typeof PublicRoomRoomIdRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/webhooks/livekit': typeof ApiWebhooksLivekitRoute
-  '/_protected/dashboard/': typeof ProtectedDashboardIndexRoute
-  '/_public/egress/': typeof PublicEgressIndexRoute
+  __root__: typeof rootRouteImport;
+  "/_protected": typeof ProtectedRouteRouteWithChildren;
+  "/hq": typeof HqRouteRouteWithChildren;
+  "/_protected/dashboard": typeof ProtectedDashboardRouteRouteWithChildren;
+  "/_public/$roomid": typeof PublicRoomidRoute;
+  "/_public/login": typeof PublicLoginRoute;
+  "/_public/": typeof PublicIndexRoute;
+  "/hq/": typeof HqIndexRoute;
+  "/_protected/dashboard/account": typeof ProtectedDashboardAccountRoute;
+  "/_protected/dashboard/files": typeof ProtectedDashboardFilesRoute;
+  "/_protected/debug/sentry": typeof ProtectedDebugSentryRoute;
+  "/api/auth/$": typeof ApiAuthSplatRoute;
+  "/api/webhooks/livekit": typeof ApiWebhooksLivekitRoute;
+  "/_protected/dashboard/": typeof ProtectedDashboardIndexRoute;
+  "/_public/egress/": typeof PublicEgressIndexRoute;
+  "/_public/room/": typeof PublicRoomIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/hq'
-    | '/dashboard'
-    | '/login'
-    | '/hq/'
-    | '/dashboard/account'
-    | '/dashboard/files'
-    | '/debug/sentry'
-    | '/room/$roomId'
-    | '/api/auth/$'
-    | '/api/webhooks/livekit'
-    | '/dashboard/'
-    | '/egress/'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/hq"
+    | "/dashboard"
+    | "/$roomid"
+    | "/login"
+    | "/hq/"
+    | "/dashboard/account"
+    | "/dashboard/files"
+    | "/debug/sentry"
+    | "/api/auth/$"
+    | "/api/webhooks/livekit"
+    | "/dashboard/"
+    | "/egress/"
+    | "/room/";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/login'
-    | '/hq'
-    | '/dashboard/account'
-    | '/dashboard/files'
-    | '/debug/sentry'
-    | '/room/$roomId'
-    | '/api/auth/$'
-    | '/api/webhooks/livekit'
-    | '/dashboard'
-    | '/egress'
+    | "/"
+    | "/$roomid"
+    | "/login"
+    | "/hq"
+    | "/dashboard/account"
+    | "/dashboard/files"
+    | "/debug/sentry"
+    | "/api/auth/$"
+    | "/api/webhooks/livekit"
+    | "/dashboard"
+    | "/egress"
+    | "/room";
   id:
-    | '__root__'
-    | '/_protected'
-    | '/hq'
-    | '/_protected/dashboard'
-    | '/_public/login'
-    | '/_public/'
-    | '/hq/'
-    | '/_protected/dashboard/account'
-    | '/_protected/dashboard/files'
-    | '/_protected/debug/sentry'
-    | '/_public/room/$roomId'
-    | '/api/auth/$'
-    | '/api/webhooks/livekit'
-    | '/_protected/dashboard/'
-    | '/_public/egress/'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/_protected"
+    | "/hq"
+    | "/_protected/dashboard"
+    | "/_public/$roomid"
+    | "/_public/login"
+    | "/_public/"
+    | "/hq/"
+    | "/_protected/dashboard/account"
+    | "/_protected/dashboard/files"
+    | "/_protected/debug/sentry"
+    | "/api/auth/$"
+    | "/api/webhooks/livekit"
+    | "/_protected/dashboard/"
+    | "/_public/egress/"
+    | "/_public/room/";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren
-  HqRouteRoute: typeof HqRouteRouteWithChildren
-  PublicLoginRoute: typeof PublicLoginRoute
-  PublicIndexRoute: typeof PublicIndexRoute
-  PublicRoomRoomIdRoute: typeof PublicRoomRoomIdRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiWebhooksLivekitRoute: typeof ApiWebhooksLivekitRoute
-  PublicEgressIndexRoute: typeof PublicEgressIndexRoute
+  ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren;
+  HqRouteRoute: typeof HqRouteRouteWithChildren;
+  PublicRoomidRoute: typeof PublicRoomidRoute;
+  PublicLoginRoute: typeof PublicLoginRoute;
+  PublicIndexRoute: typeof PublicIndexRoute;
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute;
+  ApiWebhooksLivekitRoute: typeof ApiWebhooksLivekitRoute;
+  PublicEgressIndexRoute: typeof PublicEgressIndexRoute;
+  PublicRoomIndexRoute: typeof PublicRoomIndexRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/_protected': {
-      id: '/_protected'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof ProtectedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hq': {
-      id: '/hq'
-      path: '/hq'
-      fullPath: '/hq'
-      preLoaderRoute: typeof HqRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_protected/dashboard': {
-      id: '/_protected/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof ProtectedDashboardRouteRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
-    '/_public/': {
-      id: '/_public/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof PublicIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/login': {
-      id: '/_public/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof PublicLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hq/': {
-      id: '/hq/'
-      path: '/'
-      fullPath: '/hq/'
-      preLoaderRoute: typeof HqIndexRouteImport
-      parentRoute: typeof HqRouteRoute
-    }
-    '/_protected/dashboard/': {
-      id: '/_protected/dashboard/'
-      path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof ProtectedDashboardIndexRouteImport
-      parentRoute: typeof ProtectedDashboardRouteRoute
-    }
-    '/_protected/dashboard/account': {
-      id: '/_protected/dashboard/account'
-      path: '/account'
-      fullPath: '/dashboard/account'
-      preLoaderRoute: typeof ProtectedDashboardAccountRouteImport
-      parentRoute: typeof ProtectedDashboardRouteRoute
-    }
-    '/_protected/dashboard/files': {
-      id: '/_protected/dashboard/files'
-      path: '/files'
-      fullPath: '/dashboard/files'
-      preLoaderRoute: typeof ProtectedDashboardFilesRouteImport
-      parentRoute: typeof ProtectedDashboardRouteRoute
-    }
-    '/_protected/debug/sentry': {
-      id: '/_protected/debug/sentry'
-      path: '/debug/sentry'
-      fullPath: '/debug/sentry'
-      preLoaderRoute: typeof ProtectedDebugSentryRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
-    '/_public/egress/': {
-      id: '/_public/egress/'
-      path: '/egress'
-      fullPath: '/egress/'
-      preLoaderRoute: typeof PublicEgressIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/room/$roomId': {
-      id: '/_public/room/$roomId'
-      path: '/room/$roomId'
-      fullPath: '/room/$roomId'
-      preLoaderRoute: typeof PublicRoomRoomIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/webhooks/livekit': {
-      id: '/api/webhooks/livekit'
-      path: '/api/webhooks/livekit'
-      fullPath: '/api/webhooks/livekit'
-      preLoaderRoute: typeof ApiWebhooksLivekitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+    "/_protected": {
+      id: "/_protected";
+      path: "";
+      fullPath: "/";
+      preLoaderRoute: typeof ProtectedRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/hq": {
+      id: "/hq";
+      path: "/hq";
+      fullPath: "/hq";
+      preLoaderRoute: typeof HqRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_protected/dashboard": {
+      id: "/_protected/dashboard";
+      path: "/dashboard";
+      fullPath: "/dashboard";
+      preLoaderRoute: typeof ProtectedDashboardRouteRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
+    "/_public/": {
+      id: "/_public/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof PublicIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_public/$roomid": {
+      id: "/_public/$roomid";
+      path: "/$roomid";
+      fullPath: "/$roomid";
+      preLoaderRoute: typeof PublicRoomidRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_public/login": {
+      id: "/_public/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof PublicLoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/hq/": {
+      id: "/hq/";
+      path: "/";
+      fullPath: "/hq/";
+      preLoaderRoute: typeof HqIndexRouteImport;
+      parentRoute: typeof HqRouteRoute;
+    };
+    "/_protected/dashboard/": {
+      id: "/_protected/dashboard/";
+      path: "/";
+      fullPath: "/dashboard/";
+      preLoaderRoute: typeof ProtectedDashboardIndexRouteImport;
+      parentRoute: typeof ProtectedDashboardRouteRoute;
+    };
+    "/_protected/dashboard/account": {
+      id: "/_protected/dashboard/account";
+      path: "/account";
+      fullPath: "/dashboard/account";
+      preLoaderRoute: typeof ProtectedDashboardAccountRouteImport;
+      parentRoute: typeof ProtectedDashboardRouteRoute;
+    };
+    "/_protected/dashboard/files": {
+      id: "/_protected/dashboard/files";
+      path: "/files";
+      fullPath: "/dashboard/files";
+      preLoaderRoute: typeof ProtectedDashboardFilesRouteImport;
+      parentRoute: typeof ProtectedDashboardRouteRoute;
+    };
+    "/_protected/debug/sentry": {
+      id: "/_protected/debug/sentry";
+      path: "/debug/sentry";
+      fullPath: "/debug/sentry";
+      preLoaderRoute: typeof ProtectedDebugSentryRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
+    "/_public/egress/": {
+      id: "/_public/egress/";
+      path: "/egress";
+      fullPath: "/egress/";
+      preLoaderRoute: typeof PublicEgressIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_public/room/": {
+      id: "/_public/room/";
+      path: "/room";
+      fullPath: "/room/";
+      preLoaderRoute: typeof PublicRoomIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/auth/$": {
+      id: "/api/auth/$";
+      path: "/api/auth/$";
+      fullPath: "/api/auth/$";
+      preLoaderRoute: typeof ApiAuthSplatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/webhooks/livekit": {
+      id: "/api/webhooks/livekit";
+      path: "/api/webhooks/livekit";
+      fullPath: "/api/webhooks/livekit";
+      preLoaderRoute: typeof ApiWebhooksLivekitRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
 interface ProtectedDashboardRouteRouteChildren {
-  ProtectedDashboardAccountRoute: typeof ProtectedDashboardAccountRoute
-  ProtectedDashboardFilesRoute: typeof ProtectedDashboardFilesRoute
-  ProtectedDashboardIndexRoute: typeof ProtectedDashboardIndexRoute
+  ProtectedDashboardAccountRoute: typeof ProtectedDashboardAccountRoute;
+  ProtectedDashboardFilesRoute: typeof ProtectedDashboardFilesRoute;
+  ProtectedDashboardIndexRoute: typeof ProtectedDashboardIndexRoute;
 }
 
 const ProtectedDashboardRouteRouteChildren: ProtectedDashboardRouteRouteChildren =
@@ -312,58 +332,59 @@ const ProtectedDashboardRouteRouteChildren: ProtectedDashboardRouteRouteChildren
     ProtectedDashboardAccountRoute: ProtectedDashboardAccountRoute,
     ProtectedDashboardFilesRoute: ProtectedDashboardFilesRoute,
     ProtectedDashboardIndexRoute: ProtectedDashboardIndexRoute,
-  }
+  };
 
 const ProtectedDashboardRouteRouteWithChildren =
   ProtectedDashboardRouteRoute._addFileChildren(
     ProtectedDashboardRouteRouteChildren,
-  )
+  );
 
 interface ProtectedRouteRouteChildren {
-  ProtectedDashboardRouteRoute: typeof ProtectedDashboardRouteRouteWithChildren
-  ProtectedDebugSentryRoute: typeof ProtectedDebugSentryRoute
+  ProtectedDashboardRouteRoute: typeof ProtectedDashboardRouteRouteWithChildren;
+  ProtectedDebugSentryRoute: typeof ProtectedDebugSentryRoute;
 }
 
 const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
   ProtectedDashboardRouteRoute: ProtectedDashboardRouteRouteWithChildren,
   ProtectedDebugSentryRoute: ProtectedDebugSentryRoute,
-}
+};
 
 const ProtectedRouteRouteWithChildren = ProtectedRouteRoute._addFileChildren(
   ProtectedRouteRouteChildren,
-)
+);
 
 interface HqRouteRouteChildren {
-  HqIndexRoute: typeof HqIndexRoute
+  HqIndexRoute: typeof HqIndexRoute;
 }
 
 const HqRouteRouteChildren: HqRouteRouteChildren = {
   HqIndexRoute: HqIndexRoute,
-}
+};
 
 const HqRouteRouteWithChildren =
-  HqRouteRoute._addFileChildren(HqRouteRouteChildren)
+  HqRouteRoute._addFileChildren(HqRouteRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
   HqRouteRoute: HqRouteRouteWithChildren,
+  PublicRoomidRoute: PublicRoomidRoute,
   PublicLoginRoute: PublicLoginRoute,
   PublicIndexRoute: PublicIndexRoute,
-  PublicRoomRoomIdRoute: PublicRoomRoomIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiWebhooksLivekitRoute: ApiWebhooksLivekitRoute,
   PublicEgressIndexRoute: PublicEgressIndexRoute,
-}
+  PublicRoomIndexRoute: PublicRoomIndexRoute,
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
+import type { getRouter } from "./router.tsx";
+import type { startInstance } from "./start.ts";
+declare module "@tanstack/react-start" {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>;
   }
 }

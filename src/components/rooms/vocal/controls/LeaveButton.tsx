@@ -55,7 +55,11 @@ export const LeaveButton = () => {
     <AlertDialog>
       <AlertDialogTrigger
         render={
-          <Button variant="destructive-outline" size={isTablet ? "icon-xl" : "xl"} title={text.button}>
+          <Button
+            variant="destructive-outline"
+            size={isTablet ? "icon-xl" : "xl"}
+            title={text.button}
+          >
             <PhoneOff />
             <span className="hidden lg:inline">{text.button}</span>
           </Button>
@@ -67,8 +71,13 @@ export const LeaveButton = () => {
           <AlertDialogDescription>{text.description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="outline">{m.cancel()}</Button>} />
-          <AlertDialogClose render={<Button variant="destructive" />} onClick={disconnect}>
+          <AlertDialogClose
+            render={<Button variant="outline">{m.cancel()}</Button>}
+          />
+          <AlertDialogClose
+            render={<Button variant="destructive" />}
+            onClick={disconnect}
+          >
             {text.button}
           </AlertDialogClose>
         </AlertDialogFooter>

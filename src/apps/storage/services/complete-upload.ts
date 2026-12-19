@@ -5,7 +5,8 @@ import { file } from "../models";
 
 type FileT = typeof file.$inferSelect;
 
-const baseContentType = (type: string) => type.split(";")[0].trim().toLowerCase();
+const baseContentType = (type: string) =>
+  type.split(";")[0].trim().toLowerCase();
 
 export const completeUpload = async (record: FileT) => {
   const options = { bucket: record.bucket };
@@ -15,12 +16,19 @@ export const completeUpload = async (record: FileT) => {
     throw new Response("Uploaded file not found", { status: 400 });
   }
 
-  if (stat.size !== record.size || baseContentType(stat.type) !== baseContentType(record.contentType)) {
+  if (
+    stat.size !== record.size ||
+    baseContentType(stat.type) !== baseContentType(record.contentType)
+  ) {
     await s3.delete(record.key, options);
     await db.delete(file).where(eq(file.id, record.id));
     throw new Response("Uploaded file does not match", { status: 400 });
   }
 
-  const [updated] = await db.update(file).set({ status: "uploaded" }).where(eq(file.id, record.id)).returning();
+  const [updated] = await db
+    .update(file)
+    .set({ status: "uploaded" })
+    .where(eq(file.id, record.id))
+    .returning();
   return updated;
 };

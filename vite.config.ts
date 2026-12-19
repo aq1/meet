@@ -8,7 +8,9 @@ import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
-const commitHash = Bun.spawnSync(["git", "rev-parse", "--short", "HEAD"]).stdout.toString().trim();
+const commitHash = Bun.spawnSync(["git", "rev-parse", "--short", "HEAD"])
+  .stdout.toString()
+  .trim();
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true, dedupe: ["react", "react-dom"] },
@@ -17,10 +19,19 @@ const config = defineConfig({
   optimizeDeps: {
     // "bun" is a runtime builtin, so the dev dependency scanner should not try to resolve it
     exclude: ["bun"],
-    include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime"],
+    include: [
+      "react",
+      "react-dom",
+      "react-dom/client",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+    ],
   },
   plugins: [
-    paraglideVitePlugin({ project: "./project.inlang", outdir: "./src/paraglide" }),
+    paraglideVitePlugin({
+      project: "./project.inlang",
+      outdir: "./src/paraglide",
+    }),
     devtools(),
     nitro({ preset: "bun", sourcemap: true }),
     tailwindcss(),

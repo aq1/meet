@@ -13,7 +13,12 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardPanel } from "@/components/ui/card";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { toastManager } from "@/components/ui/toast";
@@ -55,10 +60,12 @@ function AccountPage() {
     photoInputRef.current?.click();
   };
 
-  const changeName = (e: ChangeEvent<HTMLInputElement>) => {
-    setUser((p) => {
-      return { ...p, name: e.target.value };
-    });
+  const updateUser = (field: "name" | "personalLink") => {
+    return (e: ChangeEvent<HTMLInputElement>) => {
+      setUser((p) => {
+        return { ...p, [field]: e.target.value };
+      });
+    };
   };
 
   const logOut = async () => {
@@ -71,7 +78,11 @@ function AccountPage() {
     setLoading(true);
     setError("");
     try {
-      const result = await authClient.updateUser({ name: user.name, image: user.image });
+      const result = await authClient.updateUser({
+        name: user.name,
+        image: user.image,
+        personalLink: user.personalLink,
+      });
       setError(result.error?.message ?? "");
       if (!result.error) {
         toastManager.add({
@@ -99,7 +110,10 @@ function AccountPage() {
                 onChange={upload}
               />
               <Avatar className="size-20">
-                <AvatarImage alt={m.dashboard_avatar_alt()} src={user.image ?? ""} />
+                <AvatarImage
+                  alt={m.dashboard_avatar_alt()}
+                  src={user.image ?? ""}
+                />
                 <AvatarFallback>
                   <UserIcon />
                 </AvatarFallback>
@@ -109,7 +123,11 @@ function AccountPage() {
                 <div className="flex gap-2 text-nowrap">
                   {user.image ? (
                     <>
-                      <button type="button" className="text-muted-foreground cursor-pointer" onClick={changePhoto}>
+                      <button
+                        type="button"
+                        className="text-muted-foreground cursor-pointer"
+                        onClick={changePhoto}
+                      >
                         {m.dashboard_change_photo()}
                       </button>
                       <button
@@ -121,7 +139,11 @@ function AccountPage() {
                       </button>
                     </>
                   ) : (
-                    <button type="button" className="text-foreground cursor-pointer" onClick={changePhoto}>
+                    <button
+                      type="button"
+                      className="text-foreground cursor-pointer"
+                      onClick={changePhoto}
+                    >
                       {m.dashboard_add_photo()}
                     </button>
                   )}
@@ -129,32 +151,68 @@ function AccountPage() {
               </div>
             </div>
           </Field>
-          <Field name="email" className="w-full">
+          <Field name="name" className="w-full">
             <FieldLabel>{m.dashboard_name_label()}</FieldLabel>
-            <Input value={user.name} placeholder={m.dashboard_name_placeholder()} onChange={changeName} required />
-            <FieldError match="valueMissing">{m.dashboard_name_required()}</FieldError>
+            <Input
+              value={user.name}
+              placeholder={m.dashboard_name_placeholder()}
+              onChange={updateUser("name")}
+              required
+            />
+            <FieldError match="valueMissing">
+              {m.dashboard_name_required()}
+            </FieldError>
           </Field>
 
-          {error ? <span className="text-sm text-destructive-foreground">{error}</span> : null}
+          <Field name="personalLink" className="w-full">
+            <FieldLabel>Постоянная ссылка на звонок</FieldLabel>
+            <Input
+              value={user.personalLink ?? ""}
+              placeholder=""
+              onChange={updateUser("personalLink")}
+              required
+            />
+            {user.personalLink ? (
+              <FieldDescription className="break-all">
+                {encodeURI(`${window.location.origin}/${user.personalLink}`)}
+              </FieldDescription>
+            ) : null}
+          </Field>
+
+          {error ? (
+            <span className="text-sm text-destructive-foreground">{error}</span>
+          ) : null}
 
           <div className="flex justify-between items-center w-full">
             <AlertDialog>
-              <AlertDialogTrigger render={<Button variant="ghost" type="button" />}>
+              <AlertDialogTrigger
+                render={<Button variant="ghost" type="button" />}
+              >
                 {m.dashboard_log_out()}
               </AlertDialogTrigger>
               <AlertDialogPopup>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>{m.dashboard_log_out_confirm()}</AlertDialogTitle>
+                  <AlertDialogTitle>
+                    {m.dashboard_log_out_confirm()}
+                  </AlertDialogTitle>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogClose render={<Button variant="ghost" />}>{m.cancel()}</AlertDialogClose>
-                  <AlertDialogClose render={<Button variant="destructive" onClick={logOut} />}>
+                  <AlertDialogClose render={<Button variant="ghost" />}>
+                    {m.cancel()}
+                  </AlertDialogClose>
+                  <AlertDialogClose
+                    render={<Button variant="destructive" onClick={logOut} />}
+                  >
                     {m.dashboard_log_out()}
                   </AlertDialogClose>
                 </AlertDialogFooter>
               </AlertDialogPopup>
             </AlertDialog>
-            <Button type="submit" variant="outline" loading={loading || progress !== null}>
+            <Button
+              type="submit"
+              variant="outline"
+              loading={loading || progress !== null}
+            >
               {m.dashboard_save()}
             </Button>
           </div>

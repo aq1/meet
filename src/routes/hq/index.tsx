@@ -14,7 +14,15 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 export const Route = createFileRoute("/hq/")({
   component: RouteComponent,
@@ -75,7 +83,9 @@ const LiveKitRoomsTable = () => {
                         <span className="capitalize">{p.kind}</span>
                       </div>
                       <div>
-                        <span className="text-muted-foreground text-sm">{p.identity}</span>
+                        <span className="text-muted-foreground text-sm">
+                          {p.identity}
+                        </span>
                         <span>{p.name ? `: ${p.name}` : null}</span>
                       </div>
                     </div>
@@ -85,15 +95,26 @@ const LiveKitRoomsTable = () => {
             </TableCell>
             <TableCell>
               <AlertDialog>
-                <AlertDialogTrigger render={<Button variant="outline" />}>Delete Room</AlertDialogTrigger>
+                <AlertDialogTrigger render={<Button variant="outline" />}>
+                  Delete Room
+                </AlertDialogTrigger>
                 <AlertDialogPopup>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                    <AlertDialogTitle>
+                      Are you absolutely sure?
+                    </AlertDialogTitle>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="ghost" />}>Cancel</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="ghost" />}>
+                      Cancel
+                    </AlertDialogClose>
                     <AlertDialogClose
-                      render={<Button onClick={async () => await deleteRoom(r.name)} variant="destructive" />}
+                      render={
+                        <Button
+                          onClick={async () => await deleteRoom(r.name)}
+                          variant="destructive"
+                        />
+                      }
                     >
                       Delete Room
                     </AlertDialogClose>
@@ -183,7 +204,9 @@ const RoomsTable = () => {
                 {r.roomUsers.map((rU) => {
                   return (
                     <p key={rU.id}>
-                      <span className="text-muted-foreground">{rU.user.id}: </span>
+                      <span className="text-muted-foreground">
+                        {rU.user.id}:{" "}
+                      </span>
                       <span>{rU.user.name}</span>
                     </p>
                   );

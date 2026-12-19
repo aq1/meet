@@ -3,7 +3,9 @@ import { z } from "zod";
 import { authMiddleware } from "@/apps/auth/middleware/auth-middleware";
 import { db } from "@/lib/db/client";
 
-export const pendingUploadOwnerMiddleware = createMiddleware({ type: "function" })
+export const pendingUploadOwnerMiddleware = createMiddleware({
+  type: "function",
+})
   .middleware([authMiddleware])
   .validator(z.looseObject({ fileId: z.number().int().positive() }))
   .server(async ({ next, data, context }) => {

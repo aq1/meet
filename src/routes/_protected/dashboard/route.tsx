@@ -3,7 +3,10 @@ import { useServerFn } from "@tanstack/react-start";
 import { PlusIcon } from "lucide-react";
 import { createRoomServerFn } from "@/apps/rooms/functions/create-room";
 import { Button } from "@/components/ui/button";
-import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control";
 import { APP_VERSION } from "@/lib/version";
 import { m } from "@/paraglide/messages";
 
@@ -30,26 +33,41 @@ function DashboardLayout() {
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col">
             <h1 className="font-semibold text-lg">{m.dashboard_welcome()}</h1>
-            <span className="text-muted-foreground text-sm">{m.dashboard_description()}</span>
+            <span className="text-muted-foreground text-sm">
+              {m.dashboard_description()}
+            </span>
           </div>
           <Button onClick={createRoom}>
             <PlusIcon />
             {m.create_room()}
           </Button>
         </div>
-        <SegmentedControl aria-label={m.dashboard_description()} render={<nav />} size="lg" className="w-full">
+        <SegmentedControl
+          aria-label={m.dashboard_description()}
+          render={<nav />}
+          size="lg"
+          className="w-full"
+        >
           {tabs.map((tab) => (
             <SegmentedControlItem
               key={tab.to}
               className="grow"
-              render={<Link to={tab.to} activeOptions={{ exact: true }} resetScroll={false} />}
+              render={
+                <Link
+                  to={tab.to}
+                  activeOptions={{ exact: true }}
+                  resetScroll={false}
+                />
+              }
             >
               {tab.label()}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
         <Outlet />
-        <span className="text-muted-foreground text-xs text-center">{APP_VERSION}</span>
+        <span className="text-muted-foreground text-xs text-center">
+          {APP_VERSION}
+        </span>
       </div>
     </div>
   );

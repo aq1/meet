@@ -11,7 +11,12 @@ Sentry.init({
   sendClientReports: false,
   beforeSend(event, hint) {
     if (isDev) {
-      console.error("[sentry]", hint.originalException ?? event.message, event.tags ?? {}, event.extra ?? {});
+      console.error(
+        "[sentry]",
+        hint.originalException ?? event.message,
+        event.tags ?? {},
+        event.extra ?? {},
+      );
       return null;
     }
     return event;

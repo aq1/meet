@@ -1,6 +1,9 @@
 import { ClientOnly } from "@tanstack/react-router";
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+const dateFormat = new Intl.DateTimeFormat(undefined, {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
 type DateTimeT = {
   value?: Date | string | number | null;

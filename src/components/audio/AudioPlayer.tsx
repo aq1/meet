@@ -18,7 +18,12 @@ const formatTime = (seconds: number) => {
   return `${m}:${s.toString().padStart(2, "0")}`;
 };
 
-export const AudioPlayer = ({ url, volume = 100, sync, onControl }: AudioPlayerT) => {
+export const AudioPlayer = ({
+  url,
+  volume = 100,
+  sync,
+  onControl,
+}: AudioPlayerT) => {
   const waveRef = useRef<HTMLDivElement>(null);
   const wsRef = useRef<WaveSurfer | null>(null);
   const [ready, setReady] = useState(false);
@@ -120,14 +125,23 @@ export const AudioPlayer = ({ url, volume = 100, sync, onControl }: AudioPlayerT
           if (!ws) {
             return;
           }
-          control({ action: ws.isPlaying() ? "pause" : "play", time: ws.getCurrentTime() });
+          control({
+            action: ws.isPlaying() ? "pause" : "play",
+            time: ws.getCurrentTime(),
+          });
         }}
       >
-        {playing ? <Pause className="size-4 fill-current" /> : <Play className="size-4 fill-current" />}
+        {playing ? (
+          <Pause className="size-4 fill-current" />
+        ) : (
+          <Play className="size-4 fill-current" />
+        )}
       </Button>
       <div className="relative min-w-0 flex-1">
         <div ref={waveRef} className="w-full cursor-pointer text-primary" />
-        {!ready && <div className="absolute inset-0 animate-pulse rounded-md bg-muted" />}
+        {!ready && (
+          <div className="absolute inset-0 animate-pulse rounded-md bg-muted" />
+        )}
       </div>
       <span className="w-10 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
         {formatTime(playing || currentTime > 0 ? currentTime : duration)}

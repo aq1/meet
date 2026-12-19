@@ -1,4 +1,9 @@
-import { createFileRoute, notFound, Outlet, redirect } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  notFound,
+  Outlet,
+  redirect,
+} from "@tanstack/react-router";
 
 export const Route = createFileRoute("/hq")({
   beforeLoad: ({ context, location }) => {

@@ -1,7 +1,13 @@
 import { ChevronDownIcon, ChevronUpIcon, PianoIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Group, GroupSeparator } from "@/components/ui/group";
-import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@/components/ui/menu";
+import {
+  Menu,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@/components/ui/menu";
 import { m } from "@/paraglide/messages";
 import { useMidiStore } from "../piano/midi";
 import { useControls } from "./controls-state";
@@ -28,7 +34,10 @@ const MidiMenu = ({ variant }: { variant: "default" | "outline" }) => {
         <ChevronDownIcon className="hidden lg:inline" aria-hidden="true" />
       </MenuTrigger>
       <MenuPopup side="top" sideOffset={14} align="end" className="w-72">
-        <MenuRadioGroup value={selectedInput?.id} onValueChange={setSelectedInput}>
+        <MenuRadioGroup
+          value={selectedInput?.id}
+          onValueChange={setSelectedInput}
+        >
           {inputs.map((i) => (
             <MenuRadioItem closeOnClick key={i.id} value={i.id}>
               {i.name}
@@ -53,7 +62,9 @@ export const KeyboardControl = () => {
         onClick={() => toggle("showKeyboard")}
         variant={variant}
         size="icon-xl"
-        title={showKeyboard ? m.controls_hide_keyboard() : m.controls_show_keyboard()}
+        title={
+          showKeyboard ? m.controls_hide_keyboard() : m.controls_show_keyboard()
+        }
       >
         <PianoIcon />
       </Button>

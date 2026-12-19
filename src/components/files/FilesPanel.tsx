@@ -1,5 +1,13 @@
 import { useServerFn } from "@tanstack/react-start";
-import { CheckIcon, ChevronRight, FolderIcon, PencilIcon, SearchIcon, UploadIcon, XIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronRight,
+  FolderIcon,
+  PencilIcon,
+  SearchIcon,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import type { listFilesFn } from "@/apps/storage/functions/list-files";
@@ -7,14 +15,24 @@ import { renameFileFn } from "@/apps/storage/functions/rename-file";
 import { AudioPlayer } from "@/components/audio/AudioPlayer";
 import { DateTime } from "@/components/datetime/DateTime";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { toastManager } from "@/components/ui/toast";
 import { useUploadFile } from "@/lib/s3/use-upload-file";
 import { m } from "@/paraglide/messages";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "../ui/input-group";
 import { Separator } from "../ui/separator";
 
 type FilesPanelProps = {
@@ -23,12 +41,18 @@ type FilesPanelProps = {
   onSelect?: (fileId: number) => unknown;
 };
 
-export function FilesPanel({ files, onFilesChange, onSelect }: FilesPanelProps) {
+export function FilesPanel({
+  files,
+  onFilesChange,
+  onSelect,
+}: FilesPanelProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [filter, setFilter] = useState("");
   const [error, setError] = useState("");
   const query = filter.trim().toLocaleLowerCase();
-  const filteredFiles = query ? files.filter((file) => file.filename.toLocaleLowerCase().includes(query)) : files;
+  const filteredFiles = query
+    ? files.filter((file) => file.filename.toLocaleLowerCase().includes(query))
+    : files;
   const { progress, upload } = useUploadFile({
     kind: "teacher-audio",
     onSuccess: () => {
@@ -42,7 +66,13 @@ export function FilesPanel({ files, onFilesChange, onSelect }: FilesPanelProps) 
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="flex items-center justify-between gap-4">
         <span className="text-base">{m.dashboard_files_title()}</span>
-        <input ref={fileInputRef} type="file" accept="audio/*" className="hidden" onChange={upload} />
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="audio/*"
+          className="hidden"
+          onChange={upload}
+        />
         <Button
           variant="outline"
           loading={progress !== null}
@@ -55,7 +85,9 @@ export function FilesPanel({ files, onFilesChange, onSelect }: FilesPanelProps) 
         </Button>
       </div>
       {progress !== null ? <Progress value={progress * 100} /> : null}
-      {error ? <span className="text-sm text-destructive-foreground">{error}</span> : null}
+      {error ? (
+        <span className="text-sm text-destructive-foreground">{error}</span>
+      ) : null}
       <Separator />
       <ScrollArea scrollFade className="min-h-0 flex-1 pt-4">
         <div className="flex flex-col gap-4">
@@ -78,7 +110,9 @@ export function FilesPanel({ files, onFilesChange, onSelect }: FilesPanelProps) 
                   <SearchIcon />
                 </EmptyMedia>
                 <EmptyTitle>{m.files_not_found_title()}</EmptyTitle>
-                <EmptyDescription>{m.files_not_found_description()}</EmptyDescription>
+                <EmptyDescription>
+                  {m.files_not_found_description()}
+                </EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : null}
@@ -89,7 +123,9 @@ export function FilesPanel({ files, onFilesChange, onSelect }: FilesPanelProps) 
                   <FolderIcon />
                 </EmptyMedia>
                 <EmptyTitle>{m.dashboard_no_files_title()}</EmptyTitle>
-                <EmptyDescription>{m.dashboard_no_files_description()}</EmptyDescription>
+                <EmptyDescription>
+                  {m.dashboard_no_files_description()}
+                </EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}
@@ -136,7 +172,9 @@ function FileRow({ file, onSelect }: FileRowT) {
       return;
     }
     try {
-      const { record } = await renameFile({ data: { fileId: file.id, filename: trimmed } });
+      const { record } = await renameFile({
+        data: { fileId: file.id, filename: trimmed },
+      });
       setSavedName(record.filename);
       setName(record.filename);
       toastManager.add({
@@ -170,10 +208,20 @@ function FileRow({ file, onSelect }: FileRowT) {
               if (e.key === "Escape") cancel();
             }}
           />
-          <Button size="icon-sm" variant="ghost" aria-label={m.dashboard_save()} onClick={save}>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={m.dashboard_save()}
+            onClick={save}
+          >
             <CheckIcon />
           </Button>
-          <Button size="icon-sm" variant="ghost" aria-label={m.cancel()} onClick={cancel}>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={m.cancel()}
+            onClick={cancel}
+          >
             <XIcon />
           </Button>
         </div>

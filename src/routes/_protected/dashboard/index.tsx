@@ -6,7 +6,13 @@ import { Duration } from "@/components/datetime/Duration";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardPanel } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { m } from "@/paraglide/messages";
 
 export const Route = createFileRoute("/_protected/dashboard/")({
@@ -31,7 +37,9 @@ function CallsPage() {
                 <RouteIcon />
               </EmptyMedia>
               <EmptyTitle>{m.dashboard_no_calls_title()}</EmptyTitle>
-              <EmptyDescription>{m.dashboard_no_calls_description()}</EmptyDescription>
+              <EmptyDescription>
+                {m.dashboard_no_calls_description()}
+              </EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -60,7 +68,9 @@ function RoomRow({ room, viewerId }: RoomRowT) {
     .filter((u) => u.id !== viewerId)
     .map((u) => u.name)
     .join(", ");
-  const title = participans.length ? m.dashboard_call_with({ participants: participans }) : m.dashboard_call();
+  const title = participans.length
+    ? m.dashboard_call_with({ participants: participans })
+    : m.dashboard_call();
 
   return (
     <div className="group flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-accent/50">
@@ -69,7 +79,9 @@ function RoomRow({ room, viewerId }: RoomRowT) {
           <VideoIcon className="size-4" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-medium font-mono text-sm">{title}</span>
+          <span className="truncate font-medium font-mono text-sm">
+            {title}
+          </span>
           <span className="text-muted-foreground text-xs">
             <DateTime value={createdAt} />
             {finishedAt && (

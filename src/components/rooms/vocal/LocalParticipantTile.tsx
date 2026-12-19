@@ -3,9 +3,9 @@ import { Track } from "livekit-client";
 import { ParticipantTile } from "./ParticipantTile";
 
 export const LocalParticipantTile = () => {
-  const tracks = useTracks([Track.Source.Camera], { onlySubscribed: false }).filter(
-    (t) => t.participant.isLocal && !t.publication.isMuted,
-  );
+  const tracks = useTracks([Track.Source.Camera], {
+    onlySubscribed: false,
+  }).filter((t) => t.participant.isLocal && !t.publication.isMuted);
 
   if (!tracks.length) return null;
 

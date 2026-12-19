@@ -1,4 +1,10 @@
-import { index, integer, snakeCase, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  index,
+  integer,
+  snakeCase,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { user } from "@/apps/auth/models/user";
 import { baseColumns } from "@/lib/db/columns";
 
@@ -14,5 +20,8 @@ export const room = snakeCase.table(
     finishedAt: timestamp({ withTimezone: true }),
     egressUrl: text().default(""),
   },
-  (table) => [index("room_created_by_idx").on(table.createdBy), index("room_public_id_idx").on(table.publicId)],
+  (table) => [
+    index("room_created_by_idx").on(table.createdBy),
+    index("room_public_id_idx").on(table.publicId),
+  ],
 );

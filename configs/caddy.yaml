@@ -17,9 +17,9 @@ apps:
         listen: [":443"]
         routes:
           - match:
-            - tls:
-                sni:
-                  - "lk-turn.snek.sh"
+              - tls:
+                  sni:
+                    - "lk-turn.snek.sh"
             handle:
               - handler: tls
               - handler: proxy

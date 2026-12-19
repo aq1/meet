@@ -7,7 +7,10 @@ import { grantLivekitToken } from "@/apps/rooms/services/livekit/grant-livekit-t
 import { db } from "@/lib/db/client";
 import { room, roomUser } from "../models";
 
-const GrantRoomTokenSchema = z.object({ roomId: z.string().min(1), username: z.string().trim().min(1).max(64) });
+const GrantRoomTokenSchema = z.object({
+  roomId: z.string().min(1),
+  username: z.string().trim().min(1).max(64),
+});
 
 export const grantRoomTokenServerFn = createServerFn({ method: "POST" })
   .middleware([anyUserMiddleware])
@@ -29,10 +32,16 @@ export const grantRoomTokenServerFn = createServerFn({ method: "POST" })
       if (context.session.user.isAnonymous) {
         throw new Response("Room not found", { status: 404 });
       }
-      [dbRoom] = await db.insert(room).values({ publicId: data.roomId, createdBy: context.userId }).returning();
+      [dbRoom] = await db
+        .insert(room)
+        .values({ publicId: data.roomId, createdBy: context.userId })
+        .returning();
     }
 
-    await db.insert(roomUser).values({ roomId: dbRoom.id, userId: context.userId }).onConflictDoNothing();
+    await db
+      .insert(roomUser)
+      .values({ roomId: dbRoom.id, userId: context.userId })
+      .onConflictDoNothing();
 
     const fieldsToUpdate: { name?: string; lang?: string; color?: string } = {};
     if (user.name !== data.username) {
@@ -50,9 +59,17 @@ export const grantRoomTokenServerFn = createServerFn({ method: "POST" })
       await ctx.internalAdapter.updateUser(user.id, fieldsToUpdate);
     }
 
-    const lkGrant = await grantLivekitToken(context.userId.toString(), data.username, dbRoom.publicId);
+    const lkGrant = await grantLivekitToken(
+      context.userId.toString(),
+      data.username,
+      dbRoom.publicId,
+    );
     return {
-      room: { publicId: dbRoom.publicId, startedAt: dbRoom.startedAt, isOwner: dbRoom.createdBy === context.userId },
+      room: {
+        publicId: dbRoom.publicId,
+        startedAt: dbRoom.startedAt,
+        isOwner: dbRoom.createdBy === context.userId,
+      },
       ...lkGrant,
     };
   });

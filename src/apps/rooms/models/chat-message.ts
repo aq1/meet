@@ -5,7 +5,10 @@ import { baseColumns } from "@/lib/db/columns";
 import { CHAT_MESSAGE_KIND_VALUES } from "../shared/enums";
 import { room } from "./room";
 
-export const chatMessageKindEnum = pgEnum("chat_message_kind", CHAT_MESSAGE_KIND_VALUES);
+export const chatMessageKindEnum = pgEnum(
+  "chat_message_kind",
+  CHAT_MESSAGE_KIND_VALUES,
+);
 
 export const chatMessage = snakeCase.table("rooms_chat_message", {
   ...baseColumns,

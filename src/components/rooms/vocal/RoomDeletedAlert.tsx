@@ -51,10 +51,14 @@ export default function RoomDeletedAlert() {
       <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>{m.room_deleted_title()}</AlertDialogTitle>
-          <AlertDialogDescription>{m.room_deleted_description()}</AlertDialogDescription>
+          <AlertDialogDescription>
+            {m.room_deleted_description()}
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button />}>{m.room_deleted_ok()}</AlertDialogClose>
+          <AlertDialogClose render={<Button />}>
+            {m.room_deleted_ok()}
+          </AlertDialogClose>
         </AlertDialogFooter>
       </AlertDialogPopup>
     </AlertDialog>

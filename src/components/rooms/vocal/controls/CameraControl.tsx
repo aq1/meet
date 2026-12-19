@@ -1,13 +1,22 @@
 import { useTrackToggle } from "@livekit/components-react";
 import { Track } from "livekit-client";
-import { ChevronDownIcon, ChevronUpIcon, VideoIcon, VideoOffIcon } from "lucide-react";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  VideoIcon,
+  VideoOffIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Group, GroupSeparator } from "@/components/ui/group";
 import { Menu, MenuPopup, MenuTrigger } from "@/components/ui/menu";
 import { m } from "@/paraglide/messages";
 import { MediaDeviceSelect } from "./MediaDeviceSelect";
 
-const VideoMenu = ({ variant }: { variant: "outline" | "destructive-outline" }) => {
+const VideoMenu = ({
+  variant,
+}: {
+  variant: "outline" | "destructive-outline";
+}) => {
   return (
     <Menu>
       <MenuTrigger
@@ -49,7 +58,9 @@ export const CameraControl = () => {
         onClick={() => toggle()}
         variant={variant}
         size="icon-xl"
-        title={enabled ? m.controls_turn_off_camera() : m.controls_turn_on_camera()}
+        title={
+          enabled ? m.controls_turn_off_camera() : m.controls_turn_on_camera()
+        }
       >
         {enabled ? <VideoIcon /> : <VideoOffIcon />}
       </Button>

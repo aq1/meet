@@ -8,8 +8,15 @@ type CreateSubscriptionT = {
   days: number;
 };
 
-export const createSubscription = async ({ userId, kind, days }: CreateSubscriptionT) => {
-  const subscription = await db.query.subscription.findFirst({ where: { kind }, columns: { id: true } });
+export const createSubscription = async ({
+  userId,
+  kind,
+  days,
+}: CreateSubscriptionT) => {
+  const subscription = await db.query.subscription.findFirst({
+    where: { kind },
+    columns: { id: true },
+  });
   if (!subscription) {
     throw new Error("Subscription was not found");
   }
@@ -17,5 +24,7 @@ export const createSubscription = async ({ userId, kind, days }: CreateSubscript
   const endsAt = new Date();
   endsAt.setDate(endsAt.getDate() + days);
 
-  await db.insert(userSubscription).values({ userId, subscriptionId: subscription.id, endsAt });
+  await db
+    .insert(userSubscription)
+    .values({ userId, subscriptionId: subscription.id, endsAt });
 };

@@ -28,7 +28,12 @@ export const VocalRoom = () => {
           <Participants />
           <Chat />
         </div>
-        <div className={cn("w-full min-h-50 h-50 basis-1/3", !showKeyboard && "hidden")}>
+        <div
+          className={cn(
+            "w-full min-h-50 h-50 basis-1/3",
+            !showKeyboard && "hidden",
+          )}
+        >
           <Piano />
         </div>
       </div>

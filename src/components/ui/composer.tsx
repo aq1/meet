@@ -323,8 +323,7 @@ export function ComposerList({
   ...props
 }: Omit<useRender.ComponentProps<"div">, "children"> & {
   children?:
-    | ReactNode
-    | ((item: ComposerItemValue, index: number) => ReactNode);
+    ReactNode | ((item: ComposerItemValue, index: number) => ReactNode);
 }): ReactElement {
   const suggestions = useComposerSuggestionsContext();
   const defaultProps = {
