@@ -164,7 +164,7 @@ function AccountPage() {
             </FieldError>
           </Field>
 
-          <Field name="personalLink" className="w-full">
+          <Field name="personalLink" className="w-full hidden">
             <FieldLabel>Постоянная ссылка на звонок</FieldLabel>
             <Input
               value={user.personalLink ?? ""}
