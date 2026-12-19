@@ -13,7 +13,6 @@ import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
 import { Route as HqRouteRouteImport } from './routes/hq/route'
 import { Route as ProtectedDashboardRouteRouteImport } from './routes/_protected/dashboard/route'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
-import { Route as PublicRoomidRouteImport } from './routes/_public/$roomid'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as HqIndexRouteImport } from './routes/hq/index'
 import { Route as ProtectedDashboardIndexRouteImport } from './routes/_protected/dashboard/index'
@@ -21,7 +20,7 @@ import { Route as ProtectedDashboardAccountRouteImport } from './routes/_protect
 import { Route as ProtectedDashboardFilesRouteImport } from './routes/_protected/dashboard/files'
 import { Route as ProtectedDebugSentryRouteImport } from './routes/_protected/debug/sentry'
 import { Route as PublicEgressIndexRouteImport } from './routes/_public/egress/index'
-import { Route as PublicRoomIndexRouteImport } from './routes/_public/room/index'
+import { Route as PublicRoomRoomIdRouteImport } from './routes/_public/room/$roomId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiWebhooksLivekitRouteImport } from './routes/api/webhooks/livekit'
 
@@ -42,11 +41,6 @@ const ProtectedDashboardRouteRoute = ProtectedDashboardRouteRouteImport.update({
 const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/_public/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PublicRoomidRoute = PublicRoomidRouteImport.update({
-  id: '/_public/$roomid',
-  path: '/$roomid',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicLoginRoute = PublicLoginRouteImport.update({
@@ -85,9 +79,9 @@ const PublicEgressIndexRoute = PublicEgressIndexRouteImport.update({
   path: '/egress/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PublicRoomIndexRoute = PublicRoomIndexRouteImport.update({
-  id: '/_public/room/',
-  path: '/room/',
+const PublicRoomRoomIdRoute = PublicRoomRoomIdRouteImport.update({
+  id: '/_public/room/$roomId',
+  path: '/room/$roomId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -105,49 +99,46 @@ export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
   '/hq': typeof HqRouteRouteWithChildren
   '/dashboard': typeof ProtectedDashboardRouteRouteWithChildren
-  '/$roomid': typeof PublicRoomidRoute
   '/login': typeof PublicLoginRoute
   '/hq/': typeof HqIndexRoute
   '/dashboard/account': typeof ProtectedDashboardAccountRoute
   '/dashboard/files': typeof ProtectedDashboardFilesRoute
   '/debug/sentry': typeof ProtectedDebugSentryRoute
+  '/room/$roomId': typeof PublicRoomRoomIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/livekit': typeof ApiWebhooksLivekitRoute
   '/dashboard/': typeof ProtectedDashboardIndexRoute
   '/egress/': typeof PublicEgressIndexRoute
-  '/room/': typeof PublicRoomIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
-  '/$roomid': typeof PublicRoomidRoute
   '/login': typeof PublicLoginRoute
   '/hq': typeof HqIndexRoute
   '/dashboard/account': typeof ProtectedDashboardAccountRoute
   '/dashboard/files': typeof ProtectedDashboardFilesRoute
   '/debug/sentry': typeof ProtectedDebugSentryRoute
+  '/room/$roomId': typeof PublicRoomRoomIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/livekit': typeof ApiWebhooksLivekitRoute
   '/dashboard': typeof ProtectedDashboardIndexRoute
   '/egress': typeof PublicEgressIndexRoute
-  '/room': typeof PublicRoomIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_protected': typeof ProtectedRouteRouteWithChildren
   '/hq': typeof HqRouteRouteWithChildren
   '/_protected/dashboard': typeof ProtectedDashboardRouteRouteWithChildren
-  '/_public/$roomid': typeof PublicRoomidRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/': typeof PublicIndexRoute
   '/hq/': typeof HqIndexRoute
   '/_protected/dashboard/account': typeof ProtectedDashboardAccountRoute
   '/_protected/dashboard/files': typeof ProtectedDashboardFilesRoute
   '/_protected/debug/sentry': typeof ProtectedDebugSentryRoute
+  '/_public/room/$roomId': typeof PublicRoomRoomIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/livekit': typeof ApiWebhooksLivekitRoute
   '/_protected/dashboard/': typeof ProtectedDashboardIndexRoute
   '/_public/egress/': typeof PublicEgressIndexRoute
-  '/_public/room/': typeof PublicRoomIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -155,60 +146,56 @@ export interface FileRouteTypes {
     | '/'
     | '/hq'
     | '/dashboard'
-    | '/$roomid'
     | '/login'
     | '/hq/'
     | '/dashboard/account'
     | '/dashboard/files'
     | '/debug/sentry'
+    | '/room/$roomId'
     | '/api/auth/$'
     | '/api/webhooks/livekit'
     | '/dashboard/'
     | '/egress/'
-    | '/room/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$roomid'
     | '/login'
     | '/hq'
     | '/dashboard/account'
     | '/dashboard/files'
     | '/debug/sentry'
+    | '/room/$roomId'
     | '/api/auth/$'
     | '/api/webhooks/livekit'
     | '/dashboard'
     | '/egress'
-    | '/room'
   id:
     | '__root__'
     | '/_protected'
     | '/hq'
     | '/_protected/dashboard'
-    | '/_public/$roomid'
     | '/_public/login'
     | '/_public/'
     | '/hq/'
     | '/_protected/dashboard/account'
     | '/_protected/dashboard/files'
     | '/_protected/debug/sentry'
+    | '/_public/room/$roomId'
     | '/api/auth/$'
     | '/api/webhooks/livekit'
     | '/_protected/dashboard/'
     | '/_public/egress/'
-    | '/_public/room/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren
   HqRouteRoute: typeof HqRouteRouteWithChildren
-  PublicRoomidRoute: typeof PublicRoomidRoute
   PublicLoginRoute: typeof PublicLoginRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicRoomRoomIdRoute: typeof PublicRoomRoomIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiWebhooksLivekitRoute: typeof ApiWebhooksLivekitRoute
   PublicEgressIndexRoute: typeof PublicEgressIndexRoute
-  PublicRoomIndexRoute: typeof PublicRoomIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -239,13 +226,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof PublicIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/$roomid': {
-      id: '/_public/$roomid'
-      path: '/$roomid'
-      fullPath: '/$roomid'
-      preLoaderRoute: typeof PublicRoomidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public/login': {
@@ -297,11 +277,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicEgressIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_public/room/': {
-      id: '/_public/room/'
-      path: '/room'
-      fullPath: '/room/'
-      preLoaderRoute: typeof PublicRoomIndexRouteImport
+    '/_public/room/$roomId': {
+      id: '/_public/room/$roomId'
+      path: '/room/$roomId'
+      fullPath: '/room/$roomId'
+      preLoaderRoute: typeof PublicRoomRoomIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -367,13 +347,12 @@ const HqRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
   HqRouteRoute: HqRouteRouteWithChildren,
-  PublicRoomidRoute: PublicRoomidRoute,
   PublicLoginRoute: PublicLoginRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicRoomRoomIdRoute: PublicRoomRoomIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiWebhooksLivekitRoute: ApiWebhooksLivekitRoute,
   PublicEgressIndexRoute: PublicEgressIndexRoute,
-  PublicRoomIndexRoute: PublicRoomIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

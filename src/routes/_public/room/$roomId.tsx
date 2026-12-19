@@ -10,7 +10,7 @@ import { RoomLobby } from "@/components/rooms/vocal/RoomLobby";
 import { useRoomStore } from "@/components/rooms/vocal/room-state";
 import { authClient } from "@/lib/auth/client";
 
-export const Route = createFileRoute("/_public/$roomid")({
+export const Route = createFileRoute("/_public/room/$roomId")({
   component: RouteComponent,
 });
 
