@@ -20,24 +20,6 @@ const log = (message: string) => {
   console.log(`==> ${message}`);
 };
 
-const loadEnv = async (path: string) => {
-  const file = Bun.file(path);
-  if (!(await file.exists())) {
-    return;
-  }
-  for (const line of (await file.text()).split("\n")) {
-    const match = line.match(
-      /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/,
-    );
-    if (!match) {
-      continue;
-    }
-    const [, key, raw] = match;
-    const quoted = /^(["']).*\1$/.test(raw);
-    process.env[key] = quoted ? raw.slice(1, -1) : raw;
-  }
-};
-
 const notify = async (text: string) => {
   const token = process.env.TELEGRAM_TOKEN;
   const admins = process.env.TELEGRAM_ADMINS;
@@ -142,8 +124,6 @@ if (!acquireLock()) {
   log("Another update is already running. Exiting.");
   process.exit(0);
 }
-
-await loadEnv(".env");
 
 try {
   await deploy();
