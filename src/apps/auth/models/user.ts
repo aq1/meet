@@ -19,7 +19,7 @@ export const user = snakeCase.table("auth_user", {
   image: text().notNull().default(""),
   lang: userLangEnum().notNull().default("ru"),
   color: varchar({ length: 255 }).notNull().default(""),
-  personalLink: varchar({ length: 255 }).notNull().default(""),
+  personalLink: varchar({ length: 255 }).notNull().unique(),
   role: text().notNull().default("user"),
   banned: boolean().notNull().default(false),
   banReason: text().notNull().default(""),

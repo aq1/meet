@@ -33,9 +33,13 @@ export const auth = betterAuth({
   user: {
     modelName: "auth_user",
     additionalFields: {
-      color: { type: "string", required: false, defaultValue: randomUserColor },
-      lang: { type: ["en", "ru"], required: false, defaultValue: "ru" },
-      personalLink: { type: "string", required: false, defaultValue: "" },
+      color: { type: "string", required: true, defaultValue: randomUserColor },
+      lang: { type: ["en", "ru"], required: true, defaultValue: "ru" },
+      personalLink: {
+        type: "string",
+        required: true,
+        defaultValue: () => Math.random().toString(36).slice(2, 10),
+      },
     },
   },
   session: { modelName: "auth_session" },

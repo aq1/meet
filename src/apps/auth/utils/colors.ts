@@ -18,5 +18,6 @@ export const userColorNames = Object.keys(userColors) as [
   ...UserColor[],
 ];
 
-export const randomUserColor = (): UserColor =>
-  userColorNames[Math.floor(Math.random() * userColorNames.length)];
+export const randomUserColor = (): UserColor => {
+  return userColorNames[Math.floor(Math.random() * userColorNames.length)];
+};
