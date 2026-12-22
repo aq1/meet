@@ -6,16 +6,8 @@
   "close": "Закрыть",
   "create_room": "Создать комнату",
 
-  "home_title": "Занимайтесь вместе, вживую.",
-  "home_subtitle": "Vocal Room — простое пространство для уроков и репетиций: видео, звук и общее пианино в одном месте.",
-  "home_feature_video_title": "Видео и звук",
-  "home_feature_video_text": "Звонки с низкой задержкой, настроенные для голоса.",
-  "home_feature_piano_title": "Общее пианино",
-  "home_feature_piano_text": "Играйте ноты, которые слышат все в комнате.",
-  "home_feature_invite_title": "Приглашение по ссылке",
-  "home_feature_invite_text": "Отправьте ссылку на комнату — и всё готово.",
   "home_profile": "Профиль",
-  "home_log_in": "Войти",
+  "home_log_in": "Вход / регистрация",
 
   "login_title": "Вход",
   "login_description": "Введите email, и мы отправим вам одноразовый код.",

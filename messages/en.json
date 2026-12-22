@@ -6,16 +6,8 @@
   "close": "Close",
   "create_room": "Create room",
 
-  "home_title": "Practice together, live.",
-  "home_subtitle": "Vocal Room is a simple space for lessons and rehearsals — video, audio and a shared piano in one place.",
-  "home_feature_video_title": "Video & audio",
-  "home_feature_video_text": "Low-latency calls tuned for voice.",
-  "home_feature_piano_title": "Shared piano",
-  "home_feature_piano_text": "Play notes everyone in the room hears.",
-  "home_feature_invite_title": "Invite by link",
-  "home_feature_invite_text": "Share the room URL and you're set.",
   "home_profile": "Profile",
-  "home_log_in": "Log in",
+  "home_log_in": "Log in / Sign up",
 
   "login_title": "Sign in",
   "login_description": "Enter your email and we will send you a one-time code.",
